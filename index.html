@@ -1111,7 +1111,7 @@ vi:[['Cách chơi',['Chỉ cần một máy tính nối máy chiếu hoặc TV. 
 'Số sau CCC chỉ số mục trong Sách Giáo lý Hội Thánh Công giáo. Lời các thánh được diễn ý từ nguyên bản hoặc từ sách Giáo lý, không phải bản dịch chính thức. Các tình huống, lời giải thích và kinh nguyện được viết cho sinh hoạt này. Trước khi dùng, xin cho một linh mục hoặc giáo lý viên xem qua.']
 };
 // 主要語言 M：決定整個畫面的文字；每台裝置各自記住，也可用網址 ?lang=en 指定
-let M='zh',chose=false;try{const q=new URLSearchParams(location.search).get('lang'),v=W[q]?q:localStorage.getItem('shijie-ui');if(W[v]){M=v;chose=true}}catch{}
+let M='zh',chose=false,asked=false;try{const q=new URLSearchParams(location.search).get('lang'),v=W[q]?q:localStorage.getItem('shijie-ui');if(W[v]){M=v;chose=true;asked=!!W[q]}}catch{}
 const fill=(t,o)=>t.replace(/\{(\w)\}/g,(m,k)=>o[k]??m),w=(k,o)=>{const t=W[M][k]??'';return o?fill(t,o):t};
 const cz=()=>M==='zh',num=k=>cz()||M==='ja'?NUM[k-1]:String(k),lawOf=k=>LP[M].o[k-1]+(cz()||M==='ja'?'：':': ')+LP[M].law[k-1][0];
 const TOTAL=70,OPEN=6,CLOSE=12;let S=[],tipOff=9;const stages=sel=>[{n:w('start'),e:'Start',m:OPEN,tone:'#8fd0f5',num:LP[M].love,law:w('tab0')},...sel.map(k=>({...K[k-1],n:LP[M].o[k-1],num:num(k),law:cz()?SHORT[k-1]:'',m:(TOTAL-OPEN-CLOSE)/sel.length})),{n:w('end'),e:'Share & pray',m:CLOSE,tone:'#8fd0f5',num:LP[M].love,law:w('tab1')}];
@@ -1405,7 +1405,7 @@ $('lm').addEventListener('change',e=>setMain(e.target.value));
 $('langs').addEventListener('click',e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(l){setMain(l);$('langs').querySelector(`[data-l="${l}"]`).focus()}});
 function boot(d){let s=d;if(!s||s.v!==7)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(s&&s.v===7){if(s.st&&!s.st.lv){s.st.lv=1;s.st.lang=(s.st.lang||[]).map(x=>x==='zh'?'':x)}st={...st,...s.st};mine={...mine,...s.mine};view=s.view||view}
- qAt=Date.now();if(byHash())view='mine';draw();phone();show();connect();setInterval(()=>{tick();if(run&&Math.floor(elapsed()/1000)%10===0)save()},1000)}
+ qAt=Date.now();if(byHash())view='mine';else if(asked)mine.lang=M;draw();phone();show();connect();setInterval(()=>{tick();if(run&&Math.floor(elapsed()/1000)%10===0)save()},1000)}
 const hot=window.claude?.hot;hot?.snapshot?.(pack);hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

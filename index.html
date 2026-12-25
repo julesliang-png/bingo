@@ -27,7 +27,7 @@ button:disabled{opacity:.45;cursor:default}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(16px,2vw);background:var(--deep)}
 h1{font-size:24px;line-height:1.2;margin-right:auto;font-weight:400}
 #clock{font-size:26px;font-variant-numeric:tabular-nums}
-@media(max-width:1640px){header h1 .en{display:none}}.mu{display:flex;align-items:center;gap:8px}.mu[hidden]{display:none}#mu[aria-pressed=true]{background:var(--c8)}#vol{width:96px;height:44px;accent-color:var(--c8)}
+.long h1{display:none}.long header button,.long header select{font-size:15px;padding-inline:10px}.long header{gap:8px 10px}.long .ban h2{font-size:clamp(24px,2.5vw,46px);max-width:calc(100% - 240px)}@media(max-width:640px){.long .ban h2{max-width:none}}.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}@media(min-width:640px){.langs{grid-template-columns:repeat(7,minmax(0,1fr))}}.langs button{padding:6px 2px;font-size:16px;border:3px solid transparent}.langs button[aria-pressed=true]{background:var(--c8);border-color:var(--ink)}.mu{display:flex;align-items:center;gap:8px}.mu[hidden]{display:none}#mu[aria-pressed=true]{background:var(--c8)}#vol{width:96px;height:44px;accent-color:var(--c8)}
 .by{padding:14px 16px 18px;text-align:center;font-size:14px;color:#dbe6ff}
 #clock.late{color:var(--c8)}
 #tip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px max(16px,2vw) 0;padding:8px 16px;border-radius:14px;background:var(--c8);color:var(--ink);font-size:22px}#tip[hidden]{display:none}#tipt{flex:1 1 240px}
@@ -37,18 +37,18 @@ nav button[aria-current=step]{background:#fff;color:var(--ink)}
 nav small{display:block;font-size:13px}
 </style>
 <header>
-  <h1>十誡賓果 <span class="en" lang="en" style="font-size:18px">Ten Commandments Bingo</span></h1>
+  <h1 id="h1"></h1>
   <span id="clock" role="timer">剩 1:10:00</span>
-  <label class="l2">題目語言 <select id="l2" aria-label="大畫面題目的外語"></select></label>
-  <button id="qrb" data-qr style="background:var(--c8)">手機加入 QR</button>
-  <button id="play">開始計時</button>
-  <button id="zoom" aria-pressed="false">放大卡片</button>
-  <button id="restart">重新開始</button>
-  <button id="undo">復原</button>
-  <span class="mu"><button id="mu" aria-pressed="false">♪ 音樂</button><input id="vol" type="range" min="0" max="100" value="50" aria-label="音量" hidden></span>
-  <button id="mode">首頁 Home</button>
+  <label class="l2" id="lmw"><span id="lmt"></span> <select id="lm"></select></label>
+  <button id="qrb" data-qr style="background:var(--c8)"></button>
+  <button id="play"></button>
+  <button id="zoom" aria-pressed="false"></button>
+  <button id="restart"></button>
+  <button id="undo"></button>
+  <span class="mu"><button id="mu" aria-pressed="false"></button><input id="vol" type="range" min="0" max="100" value="50" hidden></span>
+  <button id="mode"></button>
 </header>
-<div id="tip" hidden><span id="tipt" role="status"></span><button id="tipgo">進入分享祈禱</button><button id="tipx">知道了</button></div>
+<div id="tip" hidden><span id="tipt" role="status"></span><button id="tipgo"></button><button id="tipx"></button></div>
 
 <style>
 dialog{border:0;border-radius:20px;padding:24px;max-width:min(460px,calc(100vw - 32px));background:#fff;color:var(--ink)}
@@ -59,12 +59,12 @@ dialog h2{margin:0 0 8px;font-size:26px;font-weight:400}dialog button{display:bl
   <p id="ask0n" class="ref"></p>
   <h2 id="ask0t"></h2>
   <p id="ask0e" class="en" lang="en"></p>
-  <button class="go" id="rsYes">是 Yes</button>
-  <button id="rsNo">不是，繼續玩 No, keep playing</button>
-  <label class="chk"><input type="checkbox" id="rsAll"> 連名字和語言也清空（回到第 1 局、8 人）</label>
+  <button class="go" id="rsYes"></button>
+  <button id="rsNo"></button>
+  <label class="chk"><input type="checkbox" id="rsAll"> <span id="rsAt"></span></label>
 </dialog>
 <main id="host">
-<nav id="steps" aria-label="活動流程"></nav>
+<nav id="steps"></nav>
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(150px,23%) minmax(0,1fr);gap:0 20px;margin:10px max(16px,2vw);background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;min-height:264px}
@@ -101,7 +101,7 @@ dialog h2{margin:0 0 8px;font-size:26px;font-weight:400}dialog button{display:bl
 <section class="stage" id="stage">
   <div class="ban" id="ban"></div>
   <div class="pic">
-  <svg viewBox="0 0 280 250" role="img" aria-label="小羊抱著石板">
+  <svg viewBox="0 0 280 250" aria-hidden="true">
     <ellipse cx="140" cy="250" rx="150" ry="34" fill="#12357a" opacity=".22"/>
     <path d="M84 238V208h20v30zM150 238V208h20v30z" fill="#3b3552"/>
     <path d="M60 176c-18-6-20-32-3-40 0-20 24-32 40-21 14-14 42-13 52 3 20-4 36 14 30 32 14 10 11 34-5 40-4 20-28 28-43 18-14 12-38 11-47-2-17 5-31-12-24-30z" fill="#fff"/>
@@ -155,17 +155,17 @@ dialog h2{margin:0 0 8px;font-size:26px;font-weight:400}dialog button{display:bl
 .heads{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;font-size:14px;line-height:1.5}
 </style>
 <style>
-.sync{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:2px max(16px,2vw) 8px;font-size:16px}.sync span span{display:inline-block;white-space:nowrap;margin-block:2px;border-radius:8px;padding:2px 9px;margin-left:5px}.sync button{min-height:36px;padding:2px 14px;background:var(--c8)}
+.syncw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding:0 max(16px,2vw) 8px}.syncw .l2 select{min-height:36px}.sync{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:2px 0;font-size:16px}.sync span span{display:inline-block;white-space:nowrap;margin-block:2px;border-radius:8px;padding:2px 9px;margin-left:5px}.sync button{min-height:36px;padding:2px 14px;background:var(--c8)}
 #qrd{max-width:min(1200px,calc(100vw - 24px));width:100%}#qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
 #qrs figure{margin:0;text-align:center;border:2px solid #b9c7e6;border-radius:12px;padding:8px;font-size:18px}#qrs svg{width:100%;height:auto;display:block}
 #qrd input{width:100%;min-height:44px;border:2px solid #b9c7e6;border-radius:10px;padding:4px 10px;font-size:16px}#qrd button{width:auto;display:inline-block}
 </style>
-<div class="sync" id="sync"></div>
+<div class="syncw"><div class="sync" id="sync"></div><label class="l2"><span id="l2t"></span> <select id="l2"></select></label></div>
 <div class="wall" id="wall"></div>
-<dialog id="qrd" aria-labelledby="qrt"><h2 id="qrt" tabindex="-1" autofocus style="outline:0;box-shadow:none">用手機掃自己的號碼 Scan your number</h2>
+<dialog id="qrd" aria-labelledby="qrt"><h2 id="qrt" tabindex="-1" autofocus style="outline:0;box-shadow:none"></h2>
   <p id="qrs0"></p><div id="qrs"></div>
-  <label for="qru">分享連結（網頁要先開放給有連結的人，手機才打得開）</label><input id="qru" type="url" inputmode="url">
-  <button id="qrx" class="go">關閉 Close</button></dialog>
+  <label for="qru" id="qrl"></label><input id="qru" type="url" inputmode="url">
+  <button id="qrx" class="go"></button></dialog>
 
 <style>
 .notes{background:#fff;color:var(--ink);padding:20px max(16px,2vw) 32px}
@@ -176,8 +176,8 @@ summary{min-height:44px;font-size:20px;cursor:pointer;padding:6px 0}
 .notes ul{margin:0;padding-left:1.2em}
 </style>
 <section class="notes">
-<details><summary>帶領人筆記（投影前先看，內含答案）</summary>
-<div class="cols">
+<details><summary id="nts"></summary>
+<div class="cols" id="nt">
   <div><h3>怎麼玩</h3><ul>
     <li>只要一台電腦接投影或電視，全部卡片都在同一畫面。</li>
     <li>每關先看教義說明，再抽題；題目中可隨時按「看教義說明」。每題公布答案後，都有一句聖人的話。</li>
@@ -191,8 +191,9 @@ summary{min-height:44px;font-size:20px;cursor:pointer;padding:6px 0}
     <li>字太小時按「放大卡片」，題目會先收起，十張卡占滿畫面。</li></ul></div>
   <div><h3>多語混合時</h3><ul>
     <li>每張小卡右上角的深藍色按鈕可選語言：中、英、日、義、西、韓、越，任何一關都能改，格子位置和亮燈不變。</li>
-    <li>大畫面的題目預設為「自動」：除了中文，小卡選了哪些語言就一起顯示。語言太多、字太小時，可在上方改成只顯示一種。</li>
-    <li>每題先請一人念中文，再由各語言的青年輪流念自己的版本。解說讓大家自己看畫面，節省時間。</li>
+    <li>大畫面的題目預設為「自動」：除了主要語言，小卡選了哪些語言就一起顯示。語言太多、字太小時，可在「對照語言」改成只顯示一種。</li>
+    <li>最上方的「語言」可以換掉整個畫面的主要語言：按鈕、流程、題目、提示和這份筆記都會一起改。還沒選語言的小卡會跟著換；開始後再換，小卡就維持原本的語言。</li>
+    <li>每題先請一人念主要語言，再由各語言的青年輪流念自己的版本。解說讓大家自己看畫面，節省時間。</li>
     <li>討論時把會雙語的人分散到各小組，每說兩三句就停下來翻譯。沒有人會雙語，就先同語言兩人聊，再各用一句話分享。</li>
     <li>雙語較花時間，每關只深聊一題。</li></ul></div>
   <div><h3>學習重點</h3><ul>
@@ -211,8 +212,8 @@ summary{min-height:44px;font-size:20px;cursor:pointer;padding:6px 0}
     <li>已登入 Claude 的手機會自動跟著亮燈。沒登入的手機，每題按「看下一題」和「答案公布了」，各誡的數字和大畫面「手機對照」相同就對了。</li>
     <li>名字只留在大畫面這台裝置，不會傳到手機。賓果以大畫面為準。</li></ul></div>
 </div>
-<h3 style="margin-top:20px">80 題與答案</h3><div class="cols" id="key"></div>
-<p class="ref" style="margin-top:16px">「教理」指《天主教教理》條號。聖人語錄依原文或教理引文意譯，各語言並非官方譯本，要印刷或正式引用請核對原文。題目情境、解說與禱詞為本活動編寫，使用前可請神父或傳道員過目。</p>
+<h3 style="margin-top:20px" id="keyt"></h3><div class="cols" id="key"></div>
+<p class="ref" style="margin-top:16px" id="fine">「教理」指《天主教教理》條號。聖人語錄依原文或教理引文意譯，各語言並非官方譯本，要印刷或正式引用請核對原文。題目情境、解說與禱詞為本活動編寫，使用前可請神父或傳道員過目。</p>
 </details>
 </section>
 </main>
@@ -237,21 +238,21 @@ summary{min-height:44px;font-size:20px;cursor:pointer;padding:6px 0}
 #ask .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 </style>
 <main id="home" hidden>
-  <h2>十誡賓果<br><span class="en" lang="en">Ten Commandments Bingo</span></h2>
-  <section class="box"><h3>我是參加者 I am a player</h3><p>選語言，再按自己的號碼。 Choose your language, then your number.</p>
-  <p style="margin-top:10px"><select id="hl" aria-label="語言 Language"></select></p><div class="nums" id="nums"></div></section>
-  <section class="box"><h3>我是帶領人 I am the leader</h3><p>用電腦接投影或電視，開啟大畫面。 Open the main screen on a projector.</p><button class="go" id="toHost" style="margin-top:12px">開啟大畫面 Main screen</button></section>
+  <h2 id="ht"></h2>
+  <section class="box"><h3 id="hlt"></h3><div class="langs" id="langs"></div></section>
+  <section class="box"><h3 id="hp"></h3><p id="hpp"></p><div class="nums" id="nums"></div></section>
+  <section class="box"><h3 id="hd"></h3><p id="hdp"></p><button class="go" id="toHost" style="margin-top:12px"></button></section>
 </main>
 <main id="mine" hidden>
-  <div class="row"><label>卡號 Card <select id="mc"></select></label><label>語言 Language <select id="ml"></select></label></div>
-  <details id="mset"><summary>局號與誡命 Round & commandments</summary><div class="row"><label>局號 Round <select id="mg"></select></label></div><div class="pick" id="mp"></div></details>
+  <div class="row"><label><span id="mct"></span> <select id="mc"></select></label><label><span id="mlt"></span> <select id="ml"></select></label></div>
+  <details id="mset"><summary id="mrt"></summary><div class="row"><label><span id="mgt"></span> <select id="mg"></select></label></div><div class="pick" id="mp"></div></details>
   <p id="msync" class="row"></p>
   <div id="mycard"></div>
   <section class="card" id="ask"></section>
-  <button id="wipe">清除這張卡 Clear card</button>
+  <button id="wipe"></button>
 </main>
 
-<footer class="by">三木孝介（Miki Kousuke）設計</footer>
+<footer class="by" id="by"></footer>
 
 <script id="band">
 /* 原創音樂由程式即時合成；分享祈禱段為額我略聖歌 Ubi caritas（第六調式）旋律 */
@@ -867,8 +868,8 @@ b:["Lc","Gv","Mt","1 Cor"],q:[
 ["Pudore","Quale virtù protegge l'intimità e la dignità, tua e degli altri, nel vestire, nel parlare e nei post?","Il pudore non serve a controllare i vestiti altrui e non giustifica mai chi incolpa una vittima. Ricorda a tutti il rispetto.","Che domanda puoi farti prima di pubblicare?"],
 ["Tempe-|ranza","«Ancora un video e dormo.» Ora sono le tre di notte. Quale virtù devi allenare?","Non è odiare il piacere: è la libertà di dire «basta» senza farsi trascinare dal desiderio.","Che cosa ti trascina di più in questo periodo?"],
 ["Maria","Chi disse sì a Dio con tutto il cuore, tramite l'angelo, senza conoscere tutto il futuro?","La purezza di Maria è la libertà di un cuore del tutto aperto a Dio.","Quale decisione vorresti affidare a Dio?"]]},
-es:{n:"Español",o:["7.º","8.º","9.º"],love:"Amor",card:"Cartón",bingo:"Bingo",swap:"Cambiar",cancel:"Cancelar",tap:"Toca la casilla tras cada respuesta",disc:"Para hablar",no:"Pregunta n.º",ans:"Ver la respuesta",
-rh:"Manos, boca y corazón en una línea",r:["Escucha la situación y busca la mejor respuesta en tu cartón.","Cada respuesta ilumina una casilla en todos los cartones, en lugares distintos.","Cinco en línea, en cualquier dirección: grita «¡Bingo!»","Participa y gana corazones: con siete iluminas la casilla que quieras. Siempre puedes decir «paso»."],
+es:{n:"Español",o:["7.º","8.º","9.º"],love:"Amor",card:"Tarjeta",bingo:"Bingo",swap:"Cambiar",cancel:"Cancelar",tap:"Toca la casilla tras cada respuesta",disc:"Para hablar",no:"Pregunta n.º",ans:"Ver la respuesta",
+rh:"Manos, boca y corazón en una línea",r:["Escucha la situación y busca la mejor respuesta en tu tarjeta.","Cada respuesta ilumina una casilla en todas las tarjetas, en lugares distintos.","Cinco en línea, en cualquier dirección: grita «¡Bingo!»","Participa y gana corazones: con siete iluminas la casilla que quieras. Siempre puedes decir «paso»."],
 op:"Oración inicial: Dios de amor, tú nos conoces como somos de verdad. Abre nuestro corazón para ver el amor que hay detrás de tus mandamientos y escucharnos con sinceridad. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
 eh:"¡Juntos hicimos {t} líneas!",e:["¿Qué pregunta te dio ganas de discutir o te hizo cambiar de idea?","Manos, boca o corazón: ¿dónde deseas más la ayuda de Dios? Puedes responder en silencio.","¿Qué cosa concreta harás esta semana?"],
 cp:"Oración final: Jesús, usa nuestras manos para compartir y nuestra boca para decir la verdad, y limpia nuestro corazón. Cuando caigamos, haznos recordar a Zaqueo y a Pedro, y volver a ti con valentía. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
@@ -962,7 +963,11 @@ b:["Lc","Ga","Mt","1 Cr"],q:[
 ["Đức|Maria","Ai đã hết lòng thưa “xin vâng” với Thiên Chúa qua sứ thần, dù chưa biết hết tương lai?","Sự trong sạch của Đức Maria là sự tự do của tấm lòng hoàn toàn mở ra với Chúa.","Bạn muốn phó thác cho Chúa quyết định nào?"]]}
 };
 for(const k in LP){const p=LP[k];p.q=mix(p.q,N[k].q);p.law=[...N[k].law.slice(0,6),...p.law,N[k].law[6]];p.rh=REV[k][0];p.r[2]=REV[k][1];p.e[1]=REV[k][2]}
-LP.zh={n:'中文',love:'愛',card:'卡片',bingo:'賓果',swap:'換一格',cancel:'取消',tap:'答案公布後，點亮格子',disc:'聊一聊',no:'題號',ans:'看答案',q:Q.map(q=>[q.w,q.q,q.why,q.talk])};
+LP.zh={n:'中文',love:'愛',card:'卡片',bingo:'賓果',swap:'換一格',cancel:'取消',tap:'答案公布後，點亮格子',disc:'聊一聊',no:'題號',ans:'看答案',q:Q.map(q=>[q.w,q.q,q.why,q.talk]),
+rh:'天主的誡命，連成一條線',r:['聽情境，在自己的卡片上找最合適的答案。','答案公布，每張卡都會亮一格，但位置各不相同。','橫、直、斜連成一整條線，就大喊「賓果！」','參與討論可以得到愛心，集滿 7 顆換亮一格。每個人都可以說「我先跳過」。'],
+op:'開場祈禱：親愛的天主，祢認識我們真實的樣子。請打開我們的心，讓我們看見誡命背後的愛，也彼此真誠聆聽。因父及子及聖神之名，阿們。',
+eh:'全班一起連成了 {t} 條線！',e:['哪一題讓你想反駁，或改變了想法？','哪一條誡命，你最想請天主幫助你活出來？可以只在心裡回答。','這星期，你願意具體做哪一件事？'],
+cp:'結束祈禱：親愛的耶穌，請使用我們的手去分享，用我們的口說出真理，也潔淨我們的心。跌倒的時候，請讓我們記得匝凱和伯多祿，勇敢回到祢面前。因父及子及聖神之名，阿們。'};
 const NUM='一二三四五六七八九十';
 const ORD={zh:k=>'第'+NUM[k-1]+'誡',en:k=>k+(k<4?['st','nd','rd'][k-1]:'th'),ja:k=>'第'+NUM[k-1]+'戒',it:k=>k+'º',es:k=>k+'.º',ko:k=>'제'+k+'계명',vi:k=>'Điều răn '+k};
 for(const k in LP){LP[k].k=k;LP[k].o=[1,2,3,4,5,6,7,8,9,10].map(ORD[k])}
@@ -1006,7 +1011,110 @@ const SHORT=['欽崇天主','敬主聖名','守主日','孝敬父母','毋殺人
 const D79=['守護「手」：我怎麼取得、使用和分享？尊重財物，也就是尊重人的勞動與需要。','守護「口」：我說出和轉發的話，是在建立人，還是傷害人？','守護「心」：我怎麼看待別人？是一個值得愛的人，還是滿足自己的對象？'];
 LP.zh.law=[...N.zh.law.slice(0,6),...D79.map((d,i)=>[SHORT[i+6],d]),N.zh.law[6]];
 const K=LP.zh.law.map(([t,d],i)=>({n:ORD.zh(i+1),e:ORD.en(i+1),k:i+1,tone:TONE[i],num:NUM[i],law:SHORT[i],t:ORD.zh(i+1)+'：'+t,d}));
-const TOTAL=70,OPEN=6,CLOSE=12;let S=[],tipOff=9;const stages=sel=>[{n:'開場',e:'Start',m:OPEN,tone:'#8fd0f5',num:'愛',law:'十誡'},...sel.map(k=>({...K[k-1],m:(TOTAL-OPEN-CLOSE)/sel.length})),{n:'分享祈禱',e:'Share & pray',m:CLOSE,tone:'#8fd0f5',num:'愛',law:'重新開始'}];
+// 介面文字：{x} 為代入值
+const W={
+zh:{T:'十誡賓果',left:'剩 {t}',over:'超時 {t}',lateT:'這一關超過預定時間',lang:'語言',sec:'對照語言',auto:'自動（依小卡）',qr:'手機加入 QR',play:'開始計時',pause:'暫停',cont:'繼續計時',zoom:'放大卡片',toQ:'回到題目',restart:'重新開始',undo:'復原',mu:'♪ 音樂',noMu:'此瀏覽器不支援音樂',vol:'音量',home:'首頁',ok:'知道了',toEnd:'進入分享祈禱',
+t0e:'時間到了，請用結束祈禱收尾。',t0:'時間到了，講完這題就進入分享祈禱。',t5e:'剩 5 分鐘，準備結束祈禱。',t5:'剩 5 分鐘，請進入分享祈禱。',t12:'剩 {n} 分鐘，講完這題就進入分享祈禱。',
+start:'開場',end:'分享祈禱',min:'{n} 分',tab0:'十誡',tab1:'重新開始',pickT:'這次要玩哪幾誡？',all:'全部十誡',god:'愛天主 1–3',ppl:'愛人 4–10',sel:'已選 {m} 誡，抽 {t} 題，卡片 {z}×{z}',less:'減少一人',more:'增加一人',n:'{n} 人',deal:'換一批卡（第 {g} 局）',go1:'開始{x}',go2:'前往{x}',seeDoc:'看教義說明',first:'抽第一題',goon:'繼續抽題',next:'下一題',extra:'再加一題',qn:'{o}　第 {a} 題（共 {b} 題）',qid:'題號 No.',open:'公布答案',hint:'給三個選項',think:'想一想 30 秒',src:'教理與聖經：',saint:'聖人出處：',ccc:'教理 CCC',
+chOff:'停止聖歌',chOn:'♪ 播放聖歌 Ubi Caritas',again:'再玩一局',sure:'確定清除，重新開始？',rd:'第 {g} 局　手機對照',s1:'已登入的手機自動同步',s0:'手機手動對照',ph:'{n} 號：名字',cl:'{n} 號卡片語言',ht:'給{x}一顆愛心',
+qrT:'用手機掃自己的號碼',qr1:'已登入 Claude 的手機會自動同步；沒登入的，每題按一下就能對照。',qr0:'掃碼後，每題公布答案時在手機按一下，就能和小卡對照。',qru:'分享連結（網頁要先開放給有連結的人，手機才打得開）',close:'關閉',
+rs:'重新開始確認',yes:'是',no:'不是，繼續玩',rsA:'連名字和語言也清空（回到第 1 局、8 人）',sn:['年輕人的梗','35 到 50 歲的梗','小羊隨便問'],
+pl:'我是參加者',plP:'按自己的號碼，打開自己的小卡。',ld:'我是帶領人',ldP:'用電腦接投影或電視，開啟大畫面。',ldB:'開啟大畫面',pickL:'選擇語言',card:'卡號',rl:'局號與誡命',rn:'局號',wipe:'清除這張卡',nt:'帶領人筆記（投影前先看，內含答案）',key:'80 題與答案',by:'三木孝介（Miki Kousuke）設計',sh:['欽崇天主','敬主聖名','守主日','孝敬父母','毋殺人','毋行邪淫','毋偷盜','毋妄證','毋願他人妻','毋貪他人財物']},
+en:{T:'Ten Commandments Bingo',left:'{t} left',over:'{t} over',lateT:'This round is over its planned time',lang:'Language',sec:'Second language',auto:'Auto (from cards)',qr:'Join by phone (QR)',play:'Start timer',pause:'Pause',cont:'Resume',zoom:'Enlarge cards',toQ:'Back to question',restart:'Restart',undo:'Undo',mu:'♪ Music',noMu:'Music is not supported here',vol:'Volume',home:'Home',ok:'Got it',toEnd:'Go to sharing and prayer',
+t0e:'Time is up. Please finish with the closing prayer.',t0:'Time is up. Finish this question, then go to sharing and prayer.',t5e:'5 minutes left. Get ready for the closing prayer.',t5:'5 minutes left. Please go to sharing and prayer.',t12:'{n} minutes left. Finish this question, then go to sharing and prayer.',
+start:'Start',end:'Share & pray',min:'{n} min',pickT:'Which commandments will you play?',all:'All ten',god:'Love God 1–3',ppl:'Love others 4–10',sel:'{m} chosen, {t} questions, {z}×{z} card',less:'One person fewer',more:'One person more',n:'{n} people',deal:'New cards (round {g})',go1:'Start the {x}',go2:'Go to the {x}',seeDoc:'See the teaching',first:'Draw the first question',goon:'Keep drawing',next:'Next question',extra:'One more question',qn:'{o} commandment, question {a} of {b}',qid:'No.',open:'Show the answer',hint:'Give three choices',think:'Think for 30 seconds',src:'Catechism and Bible: ',saint:'Saint: ',ccc:'CCC',
+chOff:'Stop the chant',chOn:'♪ Play Ubi Caritas',again:'Play another round',sure:'Clear everything and start again?',rd:'Round {g}, phone check',s1:'Signed-in phones sync by themselves',s0:'Phones follow by tapping',ph:'No. {n}: name',cl:'Language of card {n}',ht:'Give {x} a heart',
+qrT:'Scan your own number',qr1:'Phones signed in to Claude sync by themselves. On other phones, tap once per question.',qr0:'After scanning, tap on your phone each time an answer is shown to match your card.',qru:'Share link (the page must be open to anyone with the link)',close:'Close',
+rs:'Restart check',yes:'Yes',no:'No, keep playing',rsA:'Also clear names and languages (back to round 1, 8 people)',sn:['Young people\'s jokes','Jokes for ages 35 to 50','The lamb asks'],
+pl:'I am a player',plP:'Tap your number to open your own card.',ld:'I am the leader',ldP:'Connect a computer to a projector or TV and open the main screen.',ldB:'Open the main screen',pickL:'Choose your language',card:'Card',rl:'Round and commandments',rn:'Round',wipe:'Clear this card',nt:'Leader\'s notes (read before projecting: answers inside)',key:'80 questions and answers',by:'Designed by Miki Kousuke (三木孝介)',sh:['One God','God\'s name','The Lord\'s Day','Father, mother','Do not kill','No adultery','Do not steal','No false witness','Neighbor\'s wife','Neighbor\'s goods']},
+ja:{T:'十戒ビンゴ',left:'残り {t}',over:'超過 {t}',lateT:'この段階の予定時間を過ぎています',lang:'言語',sec:'併記する言語',auto:'自動（カードに合わせる）',qr:'スマホで参加 QR',play:'計時スタート',pause:'一時停止',cont:'計時を再開',zoom:'カードを拡大',toQ:'問題に戻る',restart:'最初から',undo:'元に戻す',mu:'♪ 音楽',noMu:'このブラウザでは音楽を再生できません',vol:'音量',home:'ホーム',ok:'わかりました',toEnd:'分かち合いと祈りへ',
+t0e:'時間です。終わりの祈りで締めくくりましょう。',t0:'時間です。この問題が終わったら、分かち合いと祈りへ進みましょう。',t5e:'残り5分です。終わりの祈りの準備をしましょう。',t5:'残り5分です。分かち合いと祈りへ進みましょう。',t12:'残り{n}分です。この問題が終わったら、分かち合いと祈りへ進みましょう。',
+start:'開始',end:'祈り',min:'{n}分',pickT:'どの掟で遊びますか。',all:'十戒すべて',god:'神を愛する 1–3',ppl:'人を愛する 4–10',sel:'{m}つ選択、{t}問、カード {z}×{z}',less:'一人減らす',more:'一人増やす',n:'{n}人',deal:'カードを替える（第{g}回）',go1:'{x}を始める',go2:'{x}へ',seeDoc:'教えを見る',first:'最初の問題を引く',goon:'続けて引く',next:'次の問題',extra:'もう一問',qn:'{o}　第{a}問（全{b}問）',qid:'問題 No.',open:'答えを発表',hint:'三つの選択肢',think:'30秒考えましょう',src:'カテキズムと聖書：',saint:'聖人の出典：',ccc:'CCC',
+chOff:'聖歌を止める',chOn:'♪ 聖歌 Ubi Caritas を流す',again:'もう一回遊ぶ',sure:'消去して最初から始めますか。',rd:'第{g}回　スマホ確認',s1:'ログイン済みのスマホは自動で同期',s0:'スマホは手動で合わせます',ph:'{n}番：名前',cl:'{n}番カードの言語',ht:'{x}にハートを一つ',
+qrT:'自分の番号を読み取ってください',qr1:'Claude にログインしたスマホは自動で同期します。ほかのスマホは一問ごとに押してください。',qr0:'読み取ったあと、答えが出るたびにスマホで一度押すと、カードと同じになります。',qru:'共有リンク（リンクを知る人が開ける設定が必要です）',close:'閉じる',
+rs:'最初からの確認',yes:'はい',no:'いいえ、続けます',rsA:'名前と言語も消す（第1回・8人に戻す）',
+pl:'参加者です',plP:'自分の番号を押して、自分のカードを開きます。',ld:'進行役です',ldP:'パソコンをプロジェクターかテレビにつなぎ、大画面を開きます。',ldB:'大画面を開く',pickL:'言語を選ぶ',card:'カード',rl:'回と掟',rn:'回',wipe:'このカードを消す',nt:'進行役のメモ（投影前に。答えを含みます）',key:'80問と答え',by:'設計：三木孝介（Miki Kousuke）',sh:['唯一の神','神の名','主の日','父と母','殺さない','姦淫しない','盗まない','偽証しない','隣人の妻','隣人の財産']},
+it:{T:'Bingo dei Dieci Comandamenti',left:'Restano {t}',over:'Oltre {t}',lateT:'Questa tappa ha superato il tempo previsto',lang:'Lingua',sec:'Seconda lingua',auto:'Automatica (dalle cartelle)',qr:'Entra col telefono (QR)',play:'Avvia il tempo',pause:'Pausa',cont:'Riprendi',zoom:'Ingrandisci',toQ:'Alla domanda',restart:'Ricomincia',undo:'Annulla',mu:'♪ Musica',noMu:'Musica non supportata qui',vol:'Volume',home:'Inizio',ok:'Capito',toEnd:'Vai a condivisione e preghiera',
+t0e:'Tempo scaduto. Concludete con la preghiera finale.',t0:'Tempo scaduto. Finite questa domanda, poi condivisione e preghiera.',t5e:'Mancano 5 minuti. Preparatevi alla preghiera finale.',t5:'Mancano 5 minuti. Passate a condivisione e preghiera.',t12:'Mancano {n} minuti. Finite questa domanda, poi condivisione e preghiera.',
+start:'Inizio',end:'Preghiera',min:'{n} min',pickT:'Con quali comandamenti giocate?',all:'Tutti e dieci',god:'Amare Dio 1–3',ppl:'Amare gli altri 4–10',sel:'{m} scelti, {t} domande, cartella {z}×{z}',less:'Una persona in meno',more:'Una persona in più',n:'{n} persone',deal:'Nuove cartelle (partita {g})',go1:'Inizia il {x}',go2:'Vai al {x}',seeDoc:'Vedi l\'insegnamento',first:'Pesca la prima domanda',goon:'Continua a pescare',next:'Prossima domanda',extra:'Un\'altra domanda',qn:'{o} comandamento, domanda {a} di {b}',qid:'N.',open:'Mostra la risposta',hint:'Dai tre opzioni',think:'Pensateci 30 secondi',src:'Catechismo e Bibbia: ',saint:'Santo: ',ccc:'CCC',
+chOff:'Ferma il canto',chOn:'♪ Ascolta Ubi Caritas',again:'Un\'altra partita',sure:'Cancellare tutto e ricominciare?',rd:'Partita {g}, controllo telefoni',s1:'I telefoni con accesso si sincronizzano da soli',s0:'I telefoni seguono a mano',ph:'N. {n}: nome',cl:'Lingua della cartella {n}',ht:'Dai un cuore a {x}',
+qrT:'Scansiona il tuo numero',qr1:'I telefoni con accesso a Claude si sincronizzano da soli. Sugli altri, tocca una volta per domanda.',qr0:'Dopo la scansione, tocca il telefono a ogni risposta: la cartella resterà uguale.',qru:'Link da condividere (la pagina deve essere aperta a chi ha il link)',close:'Chiudi',
+rs:'Conferma per ricominciare',yes:'Sì',no:'No, continuiamo',rsA:'Cancella anche nomi e lingue (partita 1, 8 persone)',
+pl:'Sono un partecipante',plP:'Tocca il tuo numero per aprire la tua cartella.',ld:'Guido il gruppo',ldP:'Collega un computer a un proiettore o a una TV e apri lo schermo principale.',ldB:'Apri lo schermo principale',pickL:'Scegli la lingua',card:'Cartella',rl:'Partita e comandamenti',rn:'Partita',wipe:'Cancella questa cartella',nt:'Note per chi guida (da leggere prima: contengono le risposte)',key:'80 domande e risposte',by:'Ideato da Miki Kousuke (三木孝介)',sh:['Un solo Dio','Il nome di Dio','Le feste','Padre e madre','Non uccidere','Atti impuri','Non rubare','Falsa testimonianza','La donna d\'altri','La roba d\'altri']},
+es:{T:'Bingo de los Diez Mandamientos',left:'Quedan {t}',over:'Pasado {t}',lateT:'Esta etapa superó el tiempo previsto',lang:'Idioma',sec:'Segundo idioma',auto:'Automático (según tarjetas)',qr:'Entrar con el móvil (QR)',play:'Iniciar tiempo',pause:'Pausa',cont:'Continuar',zoom:'Ampliar',toQ:'A la pregunta',restart:'Reiniciar',undo:'Deshacer',mu:'♪ Música',noMu:'Música no disponible aquí',vol:'Volumen',home:'Inicio',ok:'Entendido',toEnd:'Ir a compartir y orar',
+t0e:'Se acabó el tiempo. Terminad con la oración final.',t0:'Se acabó el tiempo. Acabad esta pregunta y pasad a compartir y orar.',t5e:'Quedan 5 minutos. Preparad la oración final.',t5:'Quedan 5 minutos. Pasad a compartir y orar.',t12:'Quedan {n} minutos. Acabad esta pregunta y pasad a compartir y orar.',
+start:'Inicio',end:'Oración',min:'{n} min',pickT:'¿Con qué mandamientos vais a jugar?',all:'Los diez',god:'Amar a Dios 1–3',ppl:'Amar al prójimo 4–10',sel:'{m} elegidos, {t} preguntas, tarjeta {z}×{z}',less:'Una persona menos',more:'Una persona más',n:'{n} personas',deal:'Nuevas tarjetas (ronda {g})',go1:'Empezar el {x}',go2:'Ir al {x}',seeDoc:'Ver la enseñanza',first:'Sacar la primera pregunta',goon:'Seguir sacando',next:'Siguiente pregunta',extra:'Una pregunta más',qn:'{o} mandamiento, pregunta {a} de {b}',qid:'N.º',open:'Mostrar la respuesta',hint:'Dar tres opciones',think:'Pensad 30 segundos',src:'Catecismo y Biblia: ',saint:'Santo: ',ccc:'CCC',
+chOff:'Parar el canto',chOn:'♪ Escuchar Ubi Caritas',again:'Jugar otra ronda',sure:'¿Borrar todo y empezar de nuevo?',rd:'Ronda {g}, control del móvil',s1:'Los móviles con sesión se sincronizan solos',s0:'Los móviles se siguen a mano',ph:'N.º {n}: nombre',cl:'Idioma de la tarjeta {n}',ht:'Dar un corazón a {x}',
+qrT:'Escanea tu número',qr1:'Los móviles con sesión en Claude se sincronizan solos. En los demás, toca una vez por pregunta.',qr0:'Después de escanear, toca el móvil con cada respuesta para que tu tarjeta coincida.',qru:'Enlace para compartir (la página debe estar abierta a quien tenga el enlace)',close:'Cerrar',
+rs:'Confirmar reinicio',yes:'Sí',no:'No, seguimos',rsA:'Borrar también nombres e idiomas (ronda 1, 8 personas)',
+pl:'Soy participante',plP:'Toca tu número para abrir tu tarjeta.',ld:'Dirijo el grupo',ldP:'Conecta un ordenador a un proyector o a una TV y abre la pantalla principal.',ldB:'Abrir la pantalla principal',pickL:'Elige tu idioma',card:'Tarjeta',rl:'Ronda y mandamientos',rn:'Ronda',wipe:'Borrar esta tarjeta',nt:'Notas para quien dirige (leer antes: contienen las respuestas)',key:'80 preguntas y respuestas',by:'Diseño de Miki Kousuke (三木孝介)',sh:['Un solo Dios','El nombre de Dios','Las fiestas','Padre y madre','No matar','Actos impuros','No robar','Falso testimonio','La mujer ajena','Los bienes ajenos']},
+ko:{T:'십계명 빙고',left:'{t} 남음',over:'{t} 초과',lateT:'이 단계의 예정 시간이 지났습니다',lang:'언어',sec:'함께 볼 언어',auto:'자동(카드에 맞춤)',qr:'휴대폰 참여 QR',play:'시간 시작',pause:'일시 정지',cont:'계속',zoom:'카드 확대',toQ:'문제로 돌아가기',restart:'처음부터',undo:'되돌리기',mu:'♪ 음악',noMu:'이 브라우저는 음악을 지원하지 않습니다',vol:'음량',home:'첫 화면',ok:'알겠습니다',toEnd:'나눔과 기도로',
+t0e:'시간이 다 되었습니다. 마침 기도로 마무리해 주세요.',t0:'시간이 다 되었습니다. 이 문제를 마치고 나눔과 기도로 넘어가 주세요.',t5e:'5분 남았습니다. 마침 기도를 준비해 주세요.',t5:'5분 남았습니다. 나눔과 기도로 넘어가 주세요.',t12:'{n}분 남았습니다. 이 문제를 마치고 나눔과 기도로 넘어가 주세요.',
+start:'시작',end:'나눔과 기도',min:'{n}분',pickT:'어떤 계명으로 할까요?',all:'십계명 전부',god:'하느님 사랑 1–3',ppl:'이웃 사랑 4–10',sel:'{m}개 선택, {t}문제, 카드 {z}×{z}',less:'한 명 줄이기',more:'한 명 늘리기',n:'{n}명',deal:'카드 바꾸기({g}회)',go1:'{x} 시작',go2:'{x}으로',seeDoc:'교리 보기',first:'첫 문제 뽑기',goon:'계속 뽑기',next:'다음 문제',extra:'한 문제 더',qn:'{o}　{a}번째 문제(모두 {b}문제)',qid:'번호 No.',open:'정답 발표',hint:'보기 세 개 주기',think:'30초 생각하기',src:'교리서와 성경: ',saint:'성인 말씀 출처: ',ccc:'CCC',
+chOff:'성가 멈추기',chOn:'♪ 성가 Ubi Caritas 듣기',again:'한 번 더 하기',sure:'모두 지우고 처음부터 할까요?',rd:'{g}회　휴대폰 확인',s1:'로그인한 휴대폰은 자동 동기화',s0:'휴대폰은 직접 눌러 맞춥니다',ph:'{n}번: 이름',cl:'{n}번 카드 언어',ht:'{x}에게 하트 주기',
+qrT:'자기 번호를 스캔하세요',qr1:'Claude에 로그인한 휴대폰은 자동으로 맞춰집니다. 다른 휴대폰은 문제마다 한 번 누르세요.',qr0:'스캔한 뒤 정답이 나올 때마다 휴대폰을 한 번 누르면 카드와 같아집니다.',qru:'공유 링크(링크가 있는 사람이 열 수 있어야 합니다)',close:'닫기',
+rs:'처음부터 확인',yes:'네',no:'아니요, 계속할게요',rsA:'이름과 언어도 지우기(1회, 8명으로)',
+pl:'참가자입니다',plP:'자기 번호를 눌러 자기 카드를 여세요.',ld:'진행자입니다',ldP:'컴퓨터를 프로젝터나 TV에 연결하고 큰 화면을 여세요.',ldB:'큰 화면 열기',pickL:'언어 선택',card:'카드',rl:'회차와 계명',rn:'회차',wipe:'이 카드 지우기',nt:'진행자 노트(화면에 띄우기 전에 읽으세요. 정답 포함)',key:'80문제와 정답',by:'디자인: 미키 고스케(三木孝介)',sh:['한 분이신 하느님','하느님의 이름','주일','아버지와 어머니','살인하지 않기','간음하지 않기','도둑질 않기','거짓 증언 않기','남의 아내','남의 재물']},
+vi:{T:'Bingo Mười Điều Răn',left:'Còn {t}',over:'Quá {t}',lateT:'Phần này đã quá thời gian dự kiến',lang:'Ngôn ngữ',sec:'Ngôn ngữ thứ hai',auto:'Tự động (theo thẻ)',qr:'Vào bằng điện thoại (QR)',play:'Bắt đầu tính giờ',pause:'Tạm dừng',cont:'Tiếp tục',zoom:'Phóng to thẻ',toQ:'Về câu hỏi',restart:'Làm lại',undo:'Hoàn tác',mu:'♪ Nhạc',noMu:'Trình duyệt này không hỗ trợ nhạc',vol:'Âm lượng',home:'Trang đầu',ok:'Đã hiểu',toEnd:'Sang chia sẻ và cầu nguyện',
+t0e:'Hết giờ. Xin kết thúc bằng kinh kết thúc.',t0:'Hết giờ. Xong câu này thì sang chia sẻ và cầu nguyện.',t5e:'Còn 5 phút. Chuẩn bị kinh kết thúc.',t5:'Còn 5 phút. Hãy sang chia sẻ và cầu nguyện.',t12:'Còn {n} phút. Xong câu này thì sang chia sẻ và cầu nguyện.',
+start:'Mở đầu',end:'Cầu nguyện',min:'{n} phút',pickT:'Hôm nay chơi những điều răn nào?',all:'Cả mười',god:'Yêu Chúa 1–3',ppl:'Yêu người 4–10',sel:'Đã chọn {m}, {t} câu, thẻ {z}×{z}',less:'Bớt một người',more:'Thêm một người',n:'{n} người',deal:'Đổi thẻ (ván {g})',go1:'Bắt đầu {x}',go2:'Sang {x}',seeDoc:'Xem giáo lý',first:'Rút câu đầu tiên',goon:'Rút tiếp',next:'Câu tiếp theo',extra:'Thêm một câu',qn:'{o}, câu {a} trên {b}',qid:'Số',open:'Công bố đáp án',hint:'Cho ba lựa chọn',think:'Suy nghĩ 30 giây',src:'Giáo lý và Kinh Thánh: ',saint:'Thánh: ',ccc:'CCC',
+chOff:'Dừng thánh ca',chOn:'♪ Nghe Ubi Caritas',again:'Chơi ván nữa',sure:'Xóa hết và làm lại từ đầu?',rd:'Ván {g}, đối chiếu điện thoại',s1:'Điện thoại đã đăng nhập tự đồng bộ',s0:'Điện thoại chạm tay để theo',ph:'Số {n}: tên',cl:'Ngôn ngữ thẻ {n}',ht:'Tặng {x} một trái tim',
+qrT:'Quét số của bạn',qr1:'Điện thoại đã đăng nhập Claude tự đồng bộ. Điện thoại khác chạm một lần cho mỗi câu.',qr0:'Sau khi quét, mỗi lần có đáp án hãy chạm trên điện thoại để thẻ giống nhau.',qru:'Liên kết chia sẻ (trang phải mở cho người có liên kết)',close:'Đóng',
+rs:'Xác nhận làm lại',yes:'Có',no:'Không, chơi tiếp',rsA:'Xóa cả tên và ngôn ngữ (về ván 1, 8 người)',
+pl:'Tôi là người chơi',plP:'Chạm số của bạn để mở thẻ của mình.',ld:'Tôi là người hướng dẫn',ldP:'Nối máy tính với máy chiếu hoặc TV rồi mở màn hình lớn.',ldB:'Mở màn hình lớn',pickL:'Chọn ngôn ngữ',card:'Thẻ',rl:'Ván và điều răn',rn:'Ván',wipe:'Xóa thẻ này',nt:'Ghi chú cho người hướng dẫn (đọc trước khi chiếu, có đáp án)',key:'80 câu hỏi và đáp án',by:'Thiết kế: Miki Kousuke (三木孝介)',sh:['Một Thiên Chúa','Danh Chúa','Ngày của Chúa','Cha mẹ','Chớ giết người','Chớ làm sự dâm dục','Chớ lấy của người','Chớ làm chứng dối','Vợ chồng người','Của cải người']}
+};
+// 重新開始的無厘頭問題：中英共用 81 題；其他語言各 18 題（小羊與日常，不靠台灣流行語）
+const SILLYX={
+ja:['羊は毛にパーマをかけたばかりです。もう一度登場してもらいますか。','石板はとても重いです。羊に「お疲れさま」と言ってくれますか。','ビンゴのマスがおなかをすかせたら、おやつをあげますか。','この部屋で一番まじめなのは羊だと思いますか。','さっき一秒だけ、ハートを食べたいと思いましたか。','宇宙人がビンゴに来たら、隣に座ってもいいですか。','靴下は洗うと必ず片方なくなります。不思議ですよね。','羊がいびきをかいても、聞こえないふりをしてくれますか。','全部のマスを一緒に記憶喪失にしてもいいですか。','羊は準備運動が終わったそうです。信じますか。','冷蔵庫を三回開けても中身は同じでした。四回目も開けますか。','エレベーターのボタンは何度も押すと早く来る。ひそかに信じていますか。','バナナは「曲がっているのは世界のほうだ」と言っています。最後まで聞きますか。','亀は「五分で着く」と言いました。先週の話です。まだ待ちますか。','目覚まし時計も、本当は起こしたくないそうです。仲直りしますか。','傘がまたバスに残りました。独立したいそうです。祝福しますか。','羊は人間を数えて眠りました。あなたは40番目です。いいですか。','まんなかの「愛」は一度も休みませんでした。お礼を言いますか。'],
+it:['L\'agnello ha appena fatto la permanente. Lo facciamo rientrare in scena?','La tavola di pietra pesa. Dici «bravo» all\'agnello?','Se le caselle del bingo avessero fame, offriresti la merenda?','Ammetti che il più serio in questa stanza è l\'agnello?','Confessa: per un secondo volevi mangiare un cuore?','Se un alieno venisse a giocare, potrebbe sedersi accanto a te?','Dopo il bucato manca sempre un calzino. Un mistero, vero?','Se l\'agnello russasse, faresti finta di niente?','Facciamo venire l\'amnesia a tutte le caselle insieme?','L\'agnello dice di aver finito il riscaldamento. Gli credi?','Hai aperto il frigo tre volte ed è sempre uguale. Quarta volta?','Premere più volte il pulsante fa arrivare prima l\'ascensore. Ci credi in segreto?','La banana dice che è il mondo a essere storto. La lasci finire?','La tartaruga ha detto «cinque minuti». Era la settimana scorsa. Aspetti ancora?','Anche la sveglia non vorrebbe svegliarti. Fate pace?','L\'ombrello è rimasto di nuovo sull\'autobus. Vuole vivere da solo. Gli fai gli auguri?','L\'agnello si è addormentato contando gli umani. Tu eri il numero 40. Va bene?','La casella «Amore» è rimasta accesa senza un giorno di ferie. La ringrazi?'],
+es:['El cordero acaba de hacerse la permanente. ¿Lo hacemos entrar otra vez?','La tabla de piedra pesa mucho. ¿Le dices «buen trabajo» al cordero?','Si las casillas tuvieran hambre, ¿las invitarías a merendar?','¿Admites que el más aplicado de la sala es el cordero?','Confiesa: ¿por un segundo quisiste comerte un corazón?','Si un extraterrestre viniera a jugar, ¿podría sentarse a tu lado?','Siempre falta un calcetín después de lavar. Misterioso, ¿verdad?','Si el cordero roncara, ¿harías como que no oyes?','¿Listos para darles amnesia a todas las casillas a la vez?','El cordero dice que ya terminó de calentar. ¿Le crees?','Has abierto la nevera tres veces y sigue igual. ¿Vas por la cuarta?','Pulsar muchas veces hace que el ascensor llegue antes. ¿Lo crees en secreto?','El plátano dice que lo torcido es el mundo. ¿Lo escuchas hasta el final?','La tortuga dijo «cinco minutos». Fue la semana pasada. ¿Sigues esperando?','El despertador tampoco quiere despertarte. ¿Hacéis las paces?','El paraguas se quedó otra vez en el autobús. Quiere independizarse. ¿Le deseas suerte?','El cordero se durmió contando humanos. Tú eras el número 40. ¿Te parece bien?','La casilla «Amor» no se tomó ni un día libre. ¿Le das las gracias?'],
+ko:['양이 방금 파마를 했어요. 다시 등장시킬까요?','돌판이 아주 무거워요. 양에게 "수고했어"라고 말해 줄래요?','빙고 칸이 배고프다면 간식을 사 줄래요?','이 방에서 가장 성실한 건 양이라고 인정하나요?','방금 1초쯤 하트를 먹고 싶었다고 인정하나요?','외계인이 빙고 하러 오면 옆에 앉아도 되나요?','빨래만 하면 양말 한 짝이 사라져요. 신기하죠?','양이 코를 골아도 못 들은 척해 줄 거죠?','모든 칸이 한꺼번에 기억을 잃게 해도 될까요?','양이 준비 운동을 끝냈대요. 믿나요?','냉장고를 세 번 열어도 그대로예요. 네 번째도 열어 볼래요?','엘리베이터 버튼은 여러 번 누르면 빨리 온다. 몰래 믿고 있죠?','바나나는 세상이 휘었대요. 끝까지 들어 줄래요?','거북이가 5분이면 온다고 했어요. 지난주에요. 아직 기다리나요?','알람 시계도 사실 깨우기 싫대요. 화해할까요?','우산이 또 버스에 남았어요. 독립하고 싶대요. 축하해 줄래요?','양이 사람을 세다가 잠들었어요. 당신은 40번째예요. 괜찮죠?','가운데 "사랑" 칸은 한 번도 쉬지 않았어요. 고맙다고 할까요?'],
+vi:['Chú cừu vừa uốn lông xong. Cho chú ra sân khấu lần nữa nhé?','Bia đá nặng lắm. Bạn nói với chú cừu “vất vả rồi” nhé?','Nếu các ô bingo đói bụng, bạn có mời chúng ăn nhẹ không?','Bạn có công nhận chú cừu là người chăm nhất phòng này không?','Thú nhận đi: có một giây bạn muốn ăn trái tim, đúng không?','Nếu người ngoài hành tinh đến chơi, họ ngồi cạnh bạn được không?','Giặt xong lúc nào cũng thiếu một chiếc tất. Bí ẩn, đúng không?','Nếu chú cừu ngáy, bạn sẽ giả vờ không nghe chứ?','Cho tất cả các ô cùng mất trí nhớ nhé?','Chú cừu nói đã khởi động xong. Bạn tin không?','Mở tủ lạnh ba lần vẫn y như cũ. Mở lần thứ tư chứ?','Bấm nhiều lần thì thang máy đến nhanh hơn. Bạn thầm tin vậy chứ?','Quả chuối bảo chính thế giới mới cong. Bạn nghe nó nói hết nhé?','Con rùa hẹn “năm phút nữa”. Đó là tuần trước. Bạn vẫn đợi chứ?','Đồng hồ báo thức cũng không muốn gọi bạn dậy. Làm hòa nhé?','Chiếc ô lại ở lại trên xe buýt. Nó muốn sống tự lập. Chúc nó may mắn nhé?','Chú cừu đếm người rồi ngủ quên. Bạn là số 40. Được chứ?','Ô “Yêu” sáng suốt, không nghỉ ngày nào. Cảm ơn nó nhé?']
+};
+// 帶領人筆記（中文版在 HTML 內）：[標題,[條目]]；最後 fine 為聲明
+const NOTE={
+en:[['How to play',['One computer with a projector or TV is enough. All the cards are on one screen. Choose the main language at the top.','Tick the commandments at the start. The game shares out about 16 to 20 questions (fewer with 1 or 2 commandments). For depth, choose 2 to 4.','Each round begins with the teaching. Then draw a question, read it aloud and let everyone look for the answer on their own card. Every answer is on every card, in a different place.','When someone shares, press ♥ on their card. Seven hearts light any one square.','A full line across, down or diagonal is a bingo. Keep going for more lines.','Music is off by default and only plays on the main screen. It goes quiet during discussion.','To restart, answer Yes to three silly questions. Undo can bring the round back.']],
+['Mixed languages',['The dark button on each card sets its language: 7 languages, at any time. The lit squares do not change.','The main screen shows the main language plus the languages used on the cards. If that is too much, choose one second language below the stage.','Spread bilingual people among the groups, and pause after every two or three sentences to translate. One deep discussion per round is enough.']],
+['What to learn',['Commandments 1 to 3 are about loving God, 4 to 10 about loving people. They are a path of love, not a fence.','A thought or a moment of attraction is not in itself a sin. What matters is freely consenting to it or feeding a wrong desire.','After a fault we can make amends, be reconciled and begin again, like Zacchaeus and Peter.']],
+['With care',['3rd: the Sunday obligation binds Catholics. Invite catechumens; do not make them feel they have sinned by being absent.','4th: some have been hurt at home. Nobody has to talk about their parents. Honoring them does not mean enduring harm.','5th: legitimate self-defense differs from unjust harm (CCC 2263-2265). Notice who becomes quiet or heavy, and check on them privately afterwards.','6th and 9th: minors may be present. Keep to principles. Never ask about anyone\'s relationships or sexual experience, never judge clothes, never ask for public confession.','If someone reveals abuse, leaked private images or thoughts of self-harm: thank them, do not question them in the group, do not promise secrecy, and follow the parish safeguarding procedure right after the activity.']],
+['Phones and tablets',['Press "Join by phone (QR)" and let each person scan their own number. The phone opens the same card in the same language.','On each question, tap "Next question" and then "Answer announced". The numbers should match those on the main screen. Phones signed in to Claude follow by themselves when the game is opened in Claude.','Names stay on this device. The main screen decides who has a bingo.']],
+'The numbers after CCC refer to the Catechism of the Catholic Church. The saints\' words are paraphrased from the originals or from the Catechism and are not official translations. Situations, explanations and prayers were written for this activity. Please show them to a priest or catechist before use.'],
+ja:[['遊び方',['パソコン一台とプロジェクターかテレビがあれば十分です。全員のカードが一つの画面に出ます。主な言語は上で選びます。','最初に掟を選びます。問題は自動で配分され、全部で約16〜20問です（1〜2つのときは少なめ）。じっくり話すなら2〜4つを選びます。','各段階は教えの説明から始まります。問題を引いて読み上げ、各自が自分のカードで答えを探します。答えはどのカードにもあり、場所だけが違います。','分かち合ってくれた人のカードの♥を押します。7個で好きなマスを一つ光らせます。','縦・横・斜めに一列そろえばビンゴです。さらに列を増やしてもかまいません。','音楽は初めは切ってあり、大画面だけで鳴ります。話し合いの間は自動で静かになります。','最初からやり直すには、三つのおかしな質問に全部「はい」と答えます。「元に戻す」で復元できます。']],
+['いくつもの言語で遊ぶとき',['カード右上の濃い色のボタンで言語を選べます。7言語で、いつでも変えられ、光ったマスは変わりません。','大画面には主な言語と、カードで使われている言語が並びます。多すぎるときは、併記する言語を一つに絞れます。','二言語を話せる人を各グループに分け、二、三文ごとに止まって通訳します。深く話すのは一段階に一問で十分です。']],
+['学びの要点',['第一〜第三戒は神への愛、第四〜第十戒は人への愛です。掟は柵ではなく、愛の道です。','思い浮かぶことや一時的に惹かれること自体は罪ではありません。自由に同意したか、悪い思いをわざと育てたかを見分けます。','過ちのあとも、償い、和解し、やり直せます。ザアカイとペトロがその例です。']],
+['配慮すること',['第三戒：主日の務めは信者のものです。求道者には「招き」として伝え、休んだら罪だと感じさせないでください。','第四戒：家庭で傷ついた人もいます。親の話を無理にさせないでください。敬うことは、害に耐えることではありません。','第五戒：正当防衛と不当な加害は違います（CCC 2263-2265）。静かになった人や重い様子の人には、終わったあとに個別に声をかけます。','第六・第九戒：未成年者がいる場合があります。原則だけを話し、恋愛や性の経験を尋ねず、服装を評価せず、人前での告白を求めません。','被害、私的な画像の流出、自傷の思いが打ち明けられたら、まず話してくれたことに感謝し、皆の前で問いただしたり秘密を約束したりせず、活動後すぐに教会の保護手順に従ってください。']],
+['スマホやタブレット',['「スマホで参加 QR」を押し、各自が自分の番号を読み取ります。同じカードが同じ言語で開きます。','一問ごとに「次の問題」と「答えが出た」を押します。数字が大画面と同じなら正しく進んでいます。Claude で開いた場合、ログイン済みのスマホは自動で進みます。','名前はこの端末にだけ残ります。ビンゴの判定は大画面に従います。']],
+'CCC の番号は『カトリック教会のカテキズム』の項目です。聖人の言葉は原文またはカテキズムの引用をもとにした意訳で、公式訳ではありません。場面、解説、祈りはこの活動のために書いたものです。使う前に司祭かカテキスタに見てもらってください。'],
+it:[['Come si gioca',['Bastano un computer e un proiettore o una TV: tutte le cartelle sono su un solo schermo. La lingua principale si sceglie in alto.','All\'inizio scegliete i comandamenti. Il gioco distribuisce circa 16-20 domande (meno con 1 o 2 comandamenti). Per approfondire, sceglietene da 2 a 4.','Ogni tappa comincia con l\'insegnamento. Poi pescate una domanda e leggetela ad alta voce; ognuno cerca la risposta sulla propria cartella. Le risposte ci sono su tutte le cartelle, in posti diversi.','Quando qualcuno condivide, premete ♥ sulla sua cartella. Sette cuori accendono una casella a scelta.','Una fila completa, orizzontale, verticale o diagonale, è bingo. Si può continuare per farne altre.','La musica è spenta all\'inizio e suona solo sullo schermo principale. Durante il dialogo tace.','Per ricominciare bisogna rispondere Sì a tre domande buffe. «Annulla» recupera la partita.']],
+['Più lingue insieme',['Il pulsante scuro su ogni cartella sceglie la lingua: 7 lingue, in ogni momento. Le caselle accese non cambiano.','Lo schermo mostra la lingua principale e quelle usate sulle cartelle. Se sono troppe, scegliete una sola seconda lingua.','Distribuite nei gruppi chi parla due lingue e fermatevi ogni due o tre frasi per tradurre. Basta un dialogo approfondito per tappa.']],
+['Che cosa imparare',['I comandamenti 1-3 parlano dell\'amore per Dio, 4-10 dell\'amore per gli altri. Non sono un recinto, ma una via d\'amore.','Un pensiero o un\'attrazione momentanea non è di per sé peccato. Conta se vi si acconsente liberamente o si alimenta il male.','Dopo uno sbaglio si può riparare, riconciliarsi e ricominciare, come Zaccheo e Pietro.']],
+['Con attenzione',['3º: l\'obbligo domenicale riguarda i fedeli. Invitate i catecumeni, senza farli sentire in peccato se mancano.','4º: qualcuno è stato ferito in famiglia. Nessuno deve parlare dei genitori. Onorare non vuol dire sopportare il male.','5º: la legittima difesa è diversa dal danno ingiusto (CCC 2263-2265). Se qualcuno diventa silenzioso o triste, parlategli in privato dopo.','6º e 9º: possono esserci minorenni. Restate sui principi: non chiedete di relazioni o esperienze sessuali, non giudicate i vestiti, non chiedete confessioni in pubblico.','Se qualcuno rivela abusi, immagini private diffuse o pensieri di farsi del male: ringraziatelo, non interrogatelo nel gruppo, non promettete il segreto e seguite subito dopo le procedure di tutela della parrocchia.']],
+['Telefoni e tablet',['Premete «Entra col telefono (QR)»: ognuno scansiona il proprio numero e apre la stessa cartella nella stessa lingua.','A ogni domanda toccate «Prossima domanda» e poi «Risposta annunciata». I numeri devono essere uguali a quelli dello schermo. Se il gioco è aperto in Claude, i telefoni con accesso seguono da soli.','I nomi restano su questo dispositivo. Per il bingo vale lo schermo principale.']],
+'I numeri dopo CCC indicano il Catechismo della Chiesa Cattolica. Le parole dei santi sono parafrasi dell\'originale o del Catechismo, non traduzioni ufficiali. Situazioni, spiegazioni e preghiere sono state scritte per questa attività: prima dell\'uso fatele vedere a un sacerdote o a un catechista.'],
+es:[['Cómo se juega',['Basta un ordenador con proyector o TV: todas las tarjetas están en una sola pantalla. El idioma principal se elige arriba.','Al empezar, elegid los mandamientos. El juego reparte unas 16 a 20 preguntas (menos con 1 o 2 mandamientos). Para profundizar, elegid de 2 a 4.','Cada etapa empieza con la enseñanza. Después sacad una pregunta y leedla en voz alta; cada uno busca la respuesta en su tarjeta. Todas las respuestas están en todas las tarjetas, en lugares distintos.','Cuando alguien comparta, pulsad ♥ en su tarjeta. Siete corazones encienden una casilla a elegir.','Una línea completa, horizontal, vertical o diagonal, es bingo. Se puede seguir para hacer más.','La música está apagada al principio y solo suena en la pantalla principal. Durante el diálogo se calla.','Para reiniciar hay que responder Sí a tres preguntas absurdas. «Deshacer» recupera la partida.']],
+['Varios idiomas a la vez',['El botón oscuro de cada tarjeta elige su idioma: 7 idiomas, en cualquier momento. Las casillas encendidas no cambian.','La pantalla muestra el idioma principal y los que se usan en las tarjetas. Si son demasiados, elegid un solo segundo idioma.','Repartid a los bilingües entre los grupos y parad cada dos o tres frases para traducir. Basta un diálogo profundo por etapa.']],
+['Qué aprender',['Los mandamientos 1 a 3 hablan del amor a Dios; del 4 al 10, del amor al prójimo. No son una valla, sino un camino de amor.','Un pensamiento o una atracción momentánea no es en sí pecado. Importa si se consiente libremente o se alimenta el mal deseo.','Después de una falta se puede reparar, reconciliarse y empezar de nuevo, como Zaqueo y Pedro.']],
+['Con cuidado',['3.º: el precepto dominical obliga a los fieles. Invitad a los catecúmenos, sin que sientan que pecan por faltar.','4.º: algunos han sufrido heridas en casa. Nadie tiene que hablar de sus padres. Honrar no significa soportar daño.','5.º: la legítima defensa es distinta del daño injusto (CCC 2263-2265). Si alguien se queda callado o triste, habladle en privado después.','6.º y 9.º: puede haber menores. Quedaos en los principios: no preguntéis por relaciones ni experiencias sexuales, no juzguéis la ropa, no pidáis confesiones en público.','Si alguien revela abusos, difusión de imágenes privadas o ideas de hacerse daño: dadle las gracias, no lo interroguéis en el grupo, no prometáis secreto y seguid enseguida el protocolo de protección de la parroquia.']],
+['Móviles y tabletas',['Pulsad «Entrar con el móvil (QR)»: cada uno escanea su número y abre la misma tarjeta en el mismo idioma.','En cada pregunta tocad «Siguiente pregunta» y luego «Respuesta anunciada». Los números deben coincidir con los de la pantalla. Si el juego está abierto en Claude, los móviles con sesión siguen solos.','Los nombres se quedan en este dispositivo. Para el bingo vale la pantalla principal.']],
+'Los números tras CCC remiten al Catecismo de la Iglesia Católica. Las palabras de los santos son paráfrasis del original o del Catecismo, no traducciones oficiales. Las situaciones, explicaciones y oraciones se escribieron para esta actividad: enseñadlas antes a un sacerdote o catequista.'],
+ko:[['진행 방법',['컴퓨터 한 대와 프로젝터나 TV면 충분합니다. 모든 카드가 한 화면에 나옵니다. 주 언어는 위에서 고릅니다.','시작할 때 계명을 고릅니다. 문제는 자동으로 나뉘어 모두 16~20문제쯤 나옵니다(1~2개일 때는 더 적음). 깊이 나누려면 2~4개를 고르세요.','각 단계는 교리 설명으로 시작합니다. 문제를 뽑아 소리 내어 읽고, 각자 자기 카드에서 답을 찾습니다. 답은 모든 카드에 있고 자리만 다릅니다.','누가 나눔을 하면 그 카드의 ♥를 누르세요. 7개가 모이면 원하는 칸 하나를 켭니다.','가로, 세로, 대각선 한 줄이 완성되면 빙고입니다. 계속해서 줄을 더 만들어도 됩니다.','음악은 처음에 꺼져 있고 큰 화면에서만 나옵니다. 나눔 시간에는 자동으로 조용해집니다.','처음부터 다시 하려면 엉뚱한 질문 세 개에 모두 "네"라고 답해야 합니다. "되돌리기"로 복구할 수 있습니다.']],
+['여러 언어로 할 때',['카드 오른쪽 위의 짙은 단추로 언어를 고릅니다. 7개 언어이며 언제든 바꿀 수 있고, 켜진 칸은 그대로입니다.','큰 화면에는 주 언어와 카드에서 쓰는 언어가 함께 나옵니다. 너무 많으면 함께 볼 언어를 하나만 고르세요.','두 언어를 하는 사람을 모둠마다 나누고, 두세 문장마다 멈추어 통역합니다. 단계마다 한 문제만 깊이 나누어도 충분합니다.']],
+['배울 점',['1~3계명은 하느님 사랑, 4~10계명은 이웃 사랑입니다. 계명은 울타리가 아니라 사랑의 길입니다.','떠오르는 생각이나 순간적인 끌림 자체는 죄가 아닙니다. 자유롭게 동의했는지, 나쁜 생각을 일부러 키웠는지를 살핍니다.','잘못한 뒤에도 갚고, 화해하고, 다시 시작할 수 있습니다. 자캐오와 베드로가 그랬습니다.']],
+['조심할 점',['제3계명: 주일 의무는 신자의 것입니다. 예비 신자에게는 "초대"로 말하고, 빠지면 죄라고 느끼게 하지 마세요.','제4계명: 가정에서 상처받은 사람도 있습니다. 부모 이야기를 억지로 시키지 마세요. 공경은 해로움을 참는 것이 아닙니다.','제5계명: 정당방위와 부당한 해침은 다릅니다(CCC 2263-2265). 갑자기 조용해지거나 힘들어 보이는 사람은 끝난 뒤 따로 살펴 주세요.','제6·9계명: 미성년자가 있을 수 있습니다. 원칙만 말하고, 연애나 성 경험을 묻지 말고, 옷차림을 평가하지 말고, 공개 고백을 요구하지 마세요.','피해, 사적인 사진 유출, 자해 생각을 털어놓으면 먼저 말해 주어 고맙다고 하세요. 모둠 안에서 캐묻거나 비밀을 약속하지 말고, 활동 뒤 바로 본당의 보호 절차를 따르세요.']],
+['휴대폰과 태블릿',['"휴대폰 참여 QR"을 누르고 각자 자기 번호를 스캔합니다. 같은 카드가 같은 언어로 열립니다.','문제마다 "다음 문제"와 "정답 발표됨"을 누르세요. 숫자가 큰 화면과 같으면 됩니다. Claude에서 열었을 때는 로그인한 휴대폰이 자동으로 따라갑니다.','이름은 이 기기에만 남습니다. 빙고는 큰 화면을 기준으로 합니다.']],
+'CCC 뒤의 숫자는 『가톨릭 교회 교리서』 항목입니다. 성인의 말씀은 원문이나 교리서 인용을 풀어 옮긴 것으로 공식 번역이 아닙니다. 상황, 해설, 기도문은 이 활동을 위해 쓴 것이니 사용하기 전에 신부님이나 교리교사에게 보여 주세요.'],
+vi:[['Cách chơi',['Chỉ cần một máy tính nối máy chiếu hoặc TV. Mọi thẻ đều ở trên một màn hình. Ngôn ngữ chính chọn ở phía trên.','Lúc đầu, chọn các điều răn. Trò chơi tự chia khoảng 16 đến 20 câu (ít hơn nếu chỉ chọn 1 hoặc 2). Muốn đi sâu, hãy chọn 2 đến 4 điều.','Mỗi phần bắt đầu bằng giáo lý. Sau đó rút một câu, đọc to và để mỗi người tìm đáp án trên thẻ của mình. Thẻ nào cũng có đủ đáp án, chỉ khác vị trí.','Khi ai đó chia sẻ, bấm ♥ trên thẻ của họ. Đủ 7 trái tim thì làm sáng một ô tùy ý.','Một hàng đầy đủ, ngang, dọc hoặc chéo, là bingo. Có thể chơi tiếp để thêm hàng.','Nhạc lúc đầu tắt và chỉ phát trên màn hình lớn. Khi chia sẻ, nhạc tự im lặng.','Muốn làm lại, phải trả lời “Có” cho ba câu hỏi ngớ ngẩn. “Hoàn tác” có thể lấy lại ván cũ.']],
+['Khi có nhiều ngôn ngữ',['Nút màu đậm trên mỗi thẻ dùng để chọn ngôn ngữ: 7 ngôn ngữ, đổi lúc nào cũng được, các ô đã sáng không đổi.','Màn hình lớn hiện ngôn ngữ chính và các ngôn ngữ dùng trên thẻ. Nếu quá nhiều, hãy chọn một ngôn ngữ thứ hai.','Chia người biết hai thứ tiếng vào các nhóm, cứ hai ba câu thì dừng lại để dịch. Mỗi phần chỉ cần chia sẻ sâu một câu.']],
+['Điều cần học',['Điều răn 1 đến 3 nói về yêu Chúa, 4 đến 10 nói về yêu người. Điều răn không phải hàng rào mà là con đường của tình yêu.','Một ý nghĩ hay rung động nhất thời tự nó không phải là tội. Điều quan trọng là có tự do ưng thuận hay cố ý nuôi dưỡng ý xấu không.','Sau lỗi lầm, ta có thể đền bù, làm hòa và bắt đầu lại, như ông Giakêu và thánh Phêrô.']],
+['Cần lưu ý',['Điều răn 3: luật dự lễ Chúa Nhật dành cho tín hữu. Hãy mời gọi người dự tòng, đừng làm họ thấy vắng mặt là có tội.','Điều răn 4: có người từng bị tổn thương trong gia đình. Không ai phải kể về cha mẹ mình. Hiếu kính không có nghĩa là chịu đựng bị làm hại.','Điều răn 5: tự vệ chính đáng khác với làm hại bất công (CCC 2263-2265). Ai bỗng im lặng hay nặng nề, hãy hỏi thăm riêng sau buổi sinh hoạt.','Điều răn 6 và 9: có thể có người vị thành niên. Chỉ nói về nguyên tắc; không hỏi chuyện tình cảm hay kinh nghiệm tính dục, không phê bình quần áo, không đòi thú tội công khai.','Nếu ai cho biết mình bị xâm hại, bị phát tán hình riêng tư hoặc có ý tự làm hại mình: hãy cảm ơn họ đã nói ra, đừng tra hỏi trong nhóm, đừng hứa giữ bí mật, và ngay sau đó làm theo quy trình bảo vệ của giáo xứ.']],
+['Điện thoại và máy tính bảng',['Bấm “Vào bằng điện thoại (QR)”, mỗi người quét số của mình để mở đúng thẻ và ngôn ngữ của mình.','Mỗi câu, chạm “Câu tiếp theo” rồi “Đã công bố đáp án”. Các số phải giống màn hình lớn. Nếu mở trò chơi trong Claude, điện thoại đã đăng nhập sẽ tự theo.','Tên chỉ lưu trên thiết bị này. Bingo tính theo màn hình lớn.']],
+'Số sau CCC chỉ số mục trong Sách Giáo lý Hội Thánh Công giáo. Lời các thánh được diễn ý từ nguyên bản hoặc từ sách Giáo lý, không phải bản dịch chính thức. Các tình huống, lời giải thích và kinh nguyện được viết cho sinh hoạt này. Trước khi dùng, xin cho một linh mục hoặc giáo lý viên xem qua.']
+};
+// 主要語言 M：決定整個畫面的文字；每台裝置各自記住，也可用網址 ?lang=en 指定
+let M='zh',chose=false;try{const q=new URLSearchParams(location.search).get('lang'),v=W[q]?q:localStorage.getItem('shijie-ui');if(W[v]){M=v;chose=true}}catch{}
+const fill=(t,o)=>t.replace(/\{(\w)\}/g,(m,k)=>o[k]??m),w=(k,o)=>{const t=W[M][k]??'';return o?fill(t,o):t};
+const cz=()=>M==='zh',num=k=>cz()||M==='ja'?NUM[k-1]:String(k),lawOf=k=>LP[M].o[k-1]+(cz()||M==='ja'?'：':': ')+LP[M].law[k-1][0];
+const TOTAL=70,OPEN=6,CLOSE=12;let S=[],tipOff=9;const stages=sel=>[{n:w('start'),e:'Start',m:OPEN,tone:'#8fd0f5',num:LP[M].love,law:w('tab0')},...sel.map(k=>({...K[k-1],n:LP[M].o[k-1],num:num(k),law:cz()?SHORT[k-1]:'',m:(TOTAL-OPEN-CLOSE)/sel.length})),{n:w('end'),e:'Share & pray',m:CLOSE,tone:'#8fd0f5',num:LP[M].love,law:w('tab1')}];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuf(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -1021,7 +1129,7 @@ function card(g,p,sel){const c=shuf(sel.flatMap(k=>order(g,k,sel)),rng(g*1009+p*
 const LN={};const lset=m=>LN[m]||(LN[m]=(()=>{const F=[...Array(m).keys()];return[...F.map(y=>F.map(x=>y*m+x)),...F.map(x=>F.map(y=>y*m+x)),F.map(i=>i*(m+1)),F.map(i=>(i+1)*(m-1))]})());
 const sid=()=>Array.from({length:4},()=>'abcdefghjkmnpqrstuvwxyz'[Math.floor(Math.random()*23)]).join('');
 const lines=on=>lset(Math.sqrt(on.length)).filter(l=>l.every(i=>on[i])).length;
-const fresh=g=>({g,s:sid(),url:HOME_URL,n:8,names:Array(10).fill(''),hearts:Array(10).fill(0),wild:[],lang:Array(10).fill('zh'),col:'auto',sel:[7,8,9],stage:0,drawn:[],open:true,cur:-1,hint:false,ms:0});
+const fresh=g=>({g,s:sid(),url:HOME_URL,n:8,names:Array(10).fill(''),hearts:Array(10).fill(0),wild:[],lang:Array(10).fill(''),lv:1,col:'auto',sel:[7,8,9],stage:0,drawn:[],open:true,cur:-1,hint:false,ms:0});
 const KEY='shijie-v7';let zoom=false,st=fresh(1),hist=[],pick=-1,run=0,qAt=0,confirmNew=false,mine={g:1,c:1,on:{},n:Array(10).fill(0),sel:[7,8,9],k:7,p:false},view='home';
 const elapsed=()=>st.ms+(run?Date.now()-run:0);
 const pack=()=>({st:{...st,ms:elapsed()},mine,view,v:7});
@@ -1033,55 +1141,54 @@ function cellTxt(id,l){if(l==='zh'){const w=Q[id].w;return w.length===4?w.slice(
 function gridHTML(c,on,tag,l){const sel=[...new Set(c.filter(i=>i>=0).map(i=>Q[i].k))].sort((a,b)=>a-b);const p=LP[l],cj=l==='ja'||l==='ko';
  const fs=id=>Math.min(cj?6:5,15/((cj?1.02:.57)*Math.max(...p.q[id][0].split('|').map(x=>x.length)))).toFixed(2);
  return`<div class="heads" style="grid-template-columns:repeat(${sel.length},minmax(0,1fr))">${sel.map(k=>`<span class="p${k}">${sel.length>4?k:p.o[k-1]}</span>`).join('')}</div><div class="grid" style="--n:${Math.sqrt(c.length)};--z:${5/Math.sqrt(c.length)}" lang="${l==='zh'?'zh-Hant':l}">`+c.map((id,i)=>id<0?`<span class="cell on free${l==='zh'?'':' e" style="--f:5cqw'}">${p.love}</span>`:`<${tag} class="cell k${Q[id].k} ${on[i]?'on':''} ${tag==='span'&&id===st.cur&&st.open?'new':''} ${l!=='zh'?'e':Q[id].w.length===3?'w3':''}"${l!=='zh'?` style="--f:${fs(id)}cqw"`:''} data-i="${i}"${tag==='button'?` aria-pressed="${!!on[i]}"`:''}>${cellTxt(id,l)}</${tag}>`).join('')+'</div>'}
-const lg=p=>st.lang[p]||'zh',name=p=>st.names[p]||(lg(p)==='zh'?(p+1)+' 號':'No. '+(p+1));
+const lg=p=>st.lang[p]||M,name=p=>st.names[p]||(lg(p)==='zh'?(p+1)+' 號':'No. '+(p+1));
 
 function wall(){
  $('wall').style.setProperty('--cols',Math.ceil(st.n/2));
  $('wall').innerHTML=Array.from({length:st.n},(_,p)=>{const on=lit(p),n=lines(on),pk=pick===p,l=lg(p),T=LP[l];
- return`<article class="card ${n?'win':''} ${pk?'picking':''}" data-p="${p}"><div class="top">${st.stage===0?`<input id="nm${p}" maxlength="8" placeholder="${p+1} 號：名字" aria-label="${p+1} 號名字" value="${esc(st.names[p])}"><label class="lc"><span aria-hidden="true">${CODE[l]} ▾</span><select id="lg${p}" data-lang aria-label="${p+1} 號卡片語言">${opts(ALL,l)}</select></label>`:`<b>${esc(name(p))}</b>${n?`<em>${T.bingo} ${n}</em>`:''}${st.hearts[p]>=7?`<button class="use" data-use>${pk?T.cancel:T.swap}</button>`:''}<label class="lc"><span aria-hidden="true">${CODE[l]} ▾</span><select id="lg${p}" data-lang aria-label="${p+1} 號卡片語言">${opts(ALL,l)}</select></label><button data-heart aria-label="給${esc(name(p))}一顆愛心">♥ ${st.hearts[p]}/7</button>`}</div>${gridHTML(card(st.g,p+1,st.sel),on,pk?'button':'span',l)}</article>`}).join('');
+ return`<article class="card ${n?'win':''} ${pk?'picking':''}" data-p="${p}"><div class="top">${st.stage===0?`<input id="nm${p}" maxlength="8" placeholder="${w('ph',{n:p+1})}" aria-label="${w('ph',{n:p+1})}" value="${esc(st.names[p])}"><label class="lc"><span aria-hidden="true">${CODE[l]} ▾</span><select id="lg${p}" data-lang aria-label="${w('cl',{n:p+1})}">${opts(ALL,l)}</select></label>`:`<b>${esc(name(p))}</b>${n?`<em>${T.bingo} ${n}</em>`:''}${st.hearts[p]>=7?`<button class="use" data-use>${pk?T.cancel:T.swap}</button>`:''}<label class="lc"><span aria-hidden="true">${CODE[l]} ▾</span><select id="lg${p}" data-lang aria-label="${w('cl',{n:p+1})}">${opts(ALL,l)}</select></label><button data-heart aria-label="${esc(w('ht',{x:name(p)}))}">♥ ${st.hearts[p]}/7</button>`}</div>${gridHTML(card(st.g,p+1,st.sel),on,pk?'button':'span',l)}</article>`}).join('');
 }
 function pickHTML(){const m=st.sel.length,t=st.sel.reduce((a,k)=>a+goal(st.sel,k),0),z=m===1?3:m===2?4:5;
- return`<h2 style="font-size:24px">這次要玩哪幾誡？</h2><div class="pick">${K.map(x=>`<button class="${st.sel.includes(x.k)?'p'+x.k:''}" data-pick="${x.k}" aria-pressed="${st.sel.includes(x.k)}"><b>${x.n}</b>${x.law}</button>`).join('')}</div><div class="row"><button data-set="1234567890">全部十誡</button><button data-set="123">愛天主 1–3</button><button data-set="4567890">愛人 4–10</button><button data-set="789">7–9</button><span>已選 ${m} 誡，抽 ${t} 題，卡片 ${z}×${z}</span></div>`}
+ return`<h2 style="font-size:24px">${w('pickT')}</h2><div class="pick">${K.map(x=>`<button class="${st.sel.includes(x.k)?'p'+x.k:''}" data-pick="${x.k}" aria-pressed="${st.sel.includes(x.k)}"><b>${LP[M].o[x.k-1]}</b>${w('sh')[x.k-1]}</button>`).join('')}</div><div class="row"><button data-set="1234567890">${w('all')}</button><button data-set="123">${w('god')}</button><button data-set="4567890">${w('ppl')}</button><button data-set="789">7–9</button><span>${w('sel',{m,t,z})}</span></div>`}
 function setSel(a){if(!a.length)return;act(()=>{st.sel=a;st.drawn=[];st.cur=-1;st.wild=[]})}
 $('say').addEventListener('click',e=>{const k=+(e.target.closest('[data-pick]')?.dataset.pick||0),t=e.target.closest('[data-set]')?.dataset.set;if(t)setSel(decode(t));else if(k)setSel(st.sel.includes(k)?st.sel.filter(x=>x!==k):[...st.sel,k].sort((a,b)=>a-b))});
 function panel(){
- const ls=st.col!=='auto'?[st.col]:ALL.slice(1).filter(l=>Array.from({length:st.n},(_,p)=>lg(p)).includes(l)),R=f=>ls.map(l=>`<div class="en" lang="${l}">${ls.length>1?`<small class="ln">${LP[l].n}</small>`:''}${f(LP[l])}</div>`).join(''),bc=ls.length>1?'bi many':ls.length?'bi':'bi one';
+ const P=LP[M],ls=(st.col!=='auto'?[st.col]:ALL.filter(l=>Array.from({length:st.n},(_,p)=>lg(p)).includes(l))).filter(l=>l!==M),bc=ls.length>1?'bi many':ls.length?'bi':'bi one';
+ const cols=f=>`<div class="${bc}"><div>${f(P)}</div>${ls.map(l=>`<div class="en" lang="${l==='zh'?'zh-Hant':l}">${ls.length>1?`<small class="ln">${LP[l].n}</small>`:''}${f(LP[l])}</div>`).join('')}</div>`,li=a=>a.map(x=>`<li>${x}</li>`).join(''),row=x=>`<div class="row">${x}</div>`,dc=X=>X.k==='zh'?'：':': ';
  S=stages(st.sel);const s=S[st.stage],el=$('say');$('stage').className='stage t'+(s.k||0);$('stage').style.setProperty('--tone',s.tone);
- const lawT=l=>LP[l].law[s.k-1][0];$('ban').hidden=!s.k;
- if(s.k)$('ban').innerHTML=`<h2>${s.t}</h2>${ls.map(l=>`<span lang="${l}">${LP[l].o[s.k-1]}: ${lawT(l)}</span>`).join('')}${st.cur>=0&&Q[st.cur].k===s.k?`<button data-ban>${st.doc?'回到題目':'看教義說明'}</button>`:''}`;
- $('num').textContent=s.num;$('law').textContent=s.law;$('law').setAttribute('font-size',s.law.length>5?13:16);
+ $('ban').hidden=!s.k;
+ if(s.k)$('ban').innerHTML=`<h2>${lawOf(s.k)}</h2>${ls.map(l=>`<span lang="${l==='zh'?'zh-Hant':l}">${LP[l].o[s.k-1]}${dc(LP[l])}${LP[l].law[s.k-1][0]}</span>`).join('')}${st.cur>=0&&Q[st.cur].k===s.k?`<button data-ban>${st.doc?w('toQ'):w('seeDoc')}</button>`:''}`;
+ $('num').textContent=s.num;$('num').setAttribute('font-size',[,50,42,32,27,24][Math.min(5,s.num.length)]);$('law').textContent=s.law;$('law').setAttribute('font-size',s.law.length>5?13:16);
  let happy=!s.k,h='';
- if(st.stage===0)h=pickHTML()+`<div class="${bc}"><div><h2>天主的誡命，連成一條線</h2><ol><li>聽情境，在自己的卡片上找最合適的答案。</li><li>答案公布，每張卡都會亮一格，但位置各不相同。</li><li>橫、直、斜連成一整條線，就大喊「賓果！」</li><li>參與討論可以得到愛心，集滿 7 顆換亮一格。每個人都可以說「我先跳過」。</li></ol>
- <p class="talk">開場祈禱：親愛的天主，祢認識我們真實的樣子。請打開我們的心，讓我們看見誡命背後的愛，也彼此真誠聆聽。因父及子及聖神之名，阿們。</p></div>${R(X=>`<h2>${X.rh}</h2><ol>${X.r.map(x=>`<li>${x}</li>`).join('')}</ol><p class="talk">${X.op}</p>`)}</div><div class="row"><button data-a="less" aria-label="減少一人">－</button><span style="font-size:20px">${st.n} 人</span><button data-a="more" aria-label="增加一人">＋</button><button data-a="deal">換一批卡（第 ${st.g} 局）</button><button data-qr style="background:var(--ink);color:#fff;font-size:20px;padding:10px 24px">手機加入 QR</button><button class="go" data-a="next">開始${S[1].n}</button></div>`;
+ if(st.stage===0)h=pickHTML()+cols(X=>`<h2>${X.rh}</h2><ol>${li(X.r)}</ol><p class="talk">${X.op}</p>`)+row(`<button data-a="less" aria-label="${w('less')}">－</button><span style="font-size:20px">${w('n',{n:st.n})}</span><button data-a="more" aria-label="${w('more')}">＋</button><button data-a="deal">${w('deal',{g:st.g})}</button><button data-qr style="background:var(--ink);color:#fff;font-size:20px;padding:10px 24px">${w('qr')}</button><button class="go" data-a="next">${w('go1',{x:S[1].n})}</button>`);
  else if(st.stage===S.length-1){let t=0;for(let p=0;p<st.n;p++)t+=lines(lit(p));
- h=`<div class="${bc}"><div><h2>全班一起連成了 ${t} 條線！</h2><ul><li>哪一題讓你想反駁，或改變了想法？</li><li>哪一條誡命，你最想請天主幫助你活出來？可以只在心裡回答。</li><li>這星期，你願意具體做哪一件事？</li></ul>
- <p class="talk">結束祈禱：親愛的耶穌，請使用我們的手去分享，用我們的口說出真理，也潔淨我們的心。跌倒的時候，請讓我們記得匝凱和伯多祿，勇敢回到祢面前。因父及子及聖神之名，阿們。</p></div>${R(X=>`<h2>${X.eh.replace('{t}',t)}</h2><ul>${X.e.map(x=>`<li>${x}</li>`).join('')}</ul><p class="talk">${X.cp}</p>`)}</div><div class="row"><button data-chant>${chantOn()?'停止聖歌':'♪ 播放聖歌 Ubi Caritas'}</button><button data-a="new">${confirmNew?'確定清除，重新開始？':'再玩一局'}</button></div>`}
- else{const mineQ=st.drawn.filter(i=>Q[i].k===s.k),c=st.cur>=0?Q[st.cur]:null,nx=S[st.stage+1].n;
- const drawBtn=l=>mineQ.length<quota(st.sel,s.k)?`<button class="${mineQ.length<goal(st.sel,s.k)?'go':''}" data-a="draw">${l}</button>`:'',nextBtn=`<button class="${mineQ.length>=goal(st.sel,s.k)?'go':''}" data-a="next">${st.stage===S.length-2?'進入分享祈禱':'前往'+nx}</button>`;
- if(!c||c.k!==s.k||st.doc){happy=true;h=`<div class="${bc}"><div><p class="dt">${DOC['zh'][0]}</p><ul class="doc">${DOC['zh'][s.k].map(x=>`<li>${x}</li>`).join('')}</ul><p>${s.d}</p></div>${R(X=>`<p class="dt">${DOC[X.k][0]}</p><ul class="doc">${DOC[X.k][s.k].map(x=>`<li>${x}</li>`).join('')}</ul><p>${X.law[s.k-1][1]}</p>`)}</div><div class="row">${drawBtn('抽第一題')}<span class="ref">教理 CCC ${DREF[s.k-1]}</span></div>`;if(st.doc)h=h.replace(/<div class="row">(?!.*<div class="row">).*$/s,'<div class="row"><button class="go" data-a="doc">回到題目</button><span class="ref">教理 CCC '+DREF[s.k-1]+'</span></div>');else if(mineQ.length)h=`<div class="${bc}"><div><p class="dt">${DOC['zh'][0]}</p><ul class="doc">${DOC['zh'][s.k].map(x=>`<li>${x}</li>`).join('')}</ul><p>${s.d}</p></div>${R(X=>`<p class="dt">${DOC[X.k][0]}</p><ul class="doc">${DOC[X.k][s.k].map(x=>`<li>${x}</li>`).join('')}</ul><p>${X.law[s.k-1][1]}</p>`)}</div><div class="row">${drawBtn('繼續抽題')}${nextBtn}</div>`}
+ h=cols(X=>`<h2>${X.eh.replace('{t}',t)}</h2><ul>${li(X.e)}</ul><p class="talk">${X.cp}</p>`)+row(`<button data-chant>${w(chantOn()?'chOff':'chOn')}</button><button data-a="new">${w(confirmNew?'sure':'again')}</button>`)}
+ else{const mineQ=st.drawn.filter(i=>Q[i].k===s.k),c=st.cur>=0?Q[st.cur]:null,g=goal(st.sel,s.k);
+ const drawBtn=l=>mineQ.length<quota(st.sel,s.k)?`<button class="${mineQ.length<g?'go':''}" data-a="draw">${w(l)}</button>`:'',nextBtn=`<button class="${mineQ.length>=g?'go':''}" data-a="next">${st.stage===S.length-2?w('toEnd'):w('go2',{x:S[st.stage+1].n})}</button>`,ccc=`<span class="ref">${w('ccc')} ${DREF[s.k-1]}</span>`;
+ if(!c||c.k!==s.k||st.doc){happy=true;h=cols(X=>`<p class="dt">${DOC[X.k][0]}</p><ul class="doc">${li(DOC[X.k][s.k])}</ul><p>${X.law[s.k-1][1]}</p>`)+row(st.doc?`<button class="go" data-a="doc">${w('toQ')}</button>`+ccc:mineQ.length?drawBtn('goon')+nextBtn:drawBtn('first')+ccc)}
  else if(!st.open){const r=rng(c.id+st.g*31),o=shuf([c.id,...shuf(order(st.g,c.k,st.sel).filter(i=>i!==c.id).map(i=>Q[i]),r).slice(0,2).map(x=>x.id)],r);
- h=`<span class="ref">${s.n}　第 ${mineQ.length} 題（共 ${goal(st.sel,s.k)} 題）　<b class="qn">題號 No. ${c.id+1}</b></span><div class="${bc}"><div><h2>${c.q}</h2>${st.hint?`<div class="row">${o.map(x=>`<span class="opt">${Q[x].w}</span>`).join('')}</div>`:''}</div>${R(X=>`<h2>${X.q[c.id][1]}</h2>${st.hint?`<div class="row">${o.map(x=>`<span class="opt">${wd(X.k,x)}</span>`).join('')}</div>`:''}`)}</div><div class="bar" aria-hidden="true"><i id="qb"></i></div><div class="row"><button class="go" data-a="open">公布答案</button>${st.hint?'':'<button data-a="hint">給三個選項</button>'}<span class="ref">想一想 30 秒</span></div>`}
- else{happy=true;h=`<div class="${bc}"><div><span class="word">${c.w}</span><p class="big">${c.why}</p><blockquote class="sq">${QT['zh'][c.id]}<cite>${SN['zh'][QS[c.id][0]]}</cite></blockquote><p class="talk">聊一聊：${c.talk}</p></div>${R(X=>`<span class="word">${wd(X.k,c.id)}</span><p class="big">${X.q[c.id][2]}</p><blockquote class="sq">${QT[X.k][c.id]}<cite>${SN[X.k][QS[c.id][0]]}</cite></blockquote><p class="talk">${X.disc}: ${X.q[c.id][3]}</p>`)}</div><div class="row">${drawBtn(mineQ.length<goal(st.sel,s.k)?'下一題':'再加一題')}${nextBtn}<span class="ref">教理與聖經：${c.ref}　${ls.length?xref(ls.length>1?'en':ls[0],c.ref):''}　｜　聖人出處：${QS[c.id][1]}${ls.length?'　'+QS[c.id][2]:''}</span></div>`}}
+ h=`<span class="ref">${w('qn',{o:s.n,a:mineQ.length,b:g})}　<b class="qn">${w('qid')} ${c.id+1}</b></span>`+cols(X=>`<h2>${X.q[c.id][1]}</h2>${st.hint?row(o.map(x=>`<span class="opt">${wd(X.k,x)}</span>`).join('')):''}`)+`<div class="bar" aria-hidden="true"><i id="qb"></i></div>`+row(`<button class="go" data-a="open">${w('open')}</button>${st.hint?'':`<button data-a="hint">${w('hint')}</button>`}<span class="ref">${w('think')}</span>`)}
+ else{happy=true;const q=QS[c.id];h=cols(X=>`<span class="word">${wd(X.k,c.id)}</span><p class="big">${X.q[c.id][2]}</p><blockquote class="sq">${QT[X.k][c.id]}<cite>${SN[X.k][q[0]]}</cite></blockquote><p class="talk">${X.disc}${dc(X)}${X.q[c.id][3]}</p>`)+row(`${drawBtn(mineQ.length<g?'next':'extra')}${nextBtn}<span class="ref">${w('src')}${cz()?c.ref+(ls.length?'　'+xref(ls.length>1?'en':ls[0],c.ref):''):xref(M,c.ref)}　｜　${w('saint')}${cz()?q[1]+(ls.length?'　'+q[2]:''):q[2]}</span>`)}}
  el.innerHTML=h;$('eyes').toggleAttribute('hidden',happy);$('smile').toggleAttribute('hidden',!happy);
 }
 function draw(){
  S=stages(st.sel);
- $('host').className=zoom?'play zoom':S[st.stage].k?'play':'';$('l2').innerHTML=`<option value="auto">自動（依小卡）</option>`+opts(ALL.slice(1),st.col);$('zoom').textContent=zoom?'回到題目':'放大卡片';$('zoom').setAttribute('aria-pressed',zoom);
- $('steps').style.gridTemplateColumns=`repeat(${S.length},minmax(${S.length>5?58:0}px,1fr))`;$('steps').innerHTML=S.map((s,i)=>`<button data-s="${i}" ${i===st.stage?'aria-current="step"':''}>${S.length>7&&s.k?s.num:s.n}<small>${S.length>7?'':s.e+'・'}${Math.round(s.m)} 分</small></button>`).join('');
+ $('host').className=zoom?'play zoom':S[st.stage].k?'play':'';$('l2').innerHTML=`<option value="auto">${w('auto')}</option>`+opts(ALL.filter(l=>l!==M),st.col);$('zoom').textContent=w(zoom?'toQ':'zoom');$('zoom').setAttribute('aria-pressed',zoom);
+ $('steps').style.gridTemplateColumns=`repeat(${S.length},minmax(${S.length>5?58:0}px,1fr))`;$('steps').innerHTML=S.map((s,i)=>`<button data-s="${i}" ${i===st.stage?'aria-current="step"':''}>${S.length>7&&s.k?s.num:s.n}<small>${S.length>7||!cz()?'':s.e+'・'}${w('min',{n:Math.round(s.m)})}</small></button>`).join('');
  const cs=$('steps').querySelector('[aria-current]');if(cs)$('steps').scrollLeft=cs.offsetLeft-$('steps').clientWidth/2;
  panel();wall();syncBar();$('undo').disabled=!hist.length;tick();mus();
 }
 function tick(){
- const e=Math.floor(elapsed()/1000),f=x=>String(x).padStart(2,'0');left=TOTAL*60-e,a=Math.abs(left),h=Math.floor(a/3600);$('clock').textContent=(left<0?'超時 ':'剩 ')+(h?h+':':'')+f(Math.floor(a/60)%60)+':'+f(a%60);
- let end=0;for(let i=0;i<=st.stage;i++)end+=S[i].m;$('clock').className=e>end*60?'late':'';$('clock').title=e>end*60?'這一關超過預定時間':'';
+ const e=Math.floor(elapsed()/1000),f=x=>String(x).padStart(2,'0');left=TOTAL*60-e,a=Math.abs(left),h=Math.floor(a/3600);$('clock').textContent=w(left<0?'over':'left',{t:(h?h+':':'')+f(Math.floor(a/60)%60)+':'+f(a%60)});
+ let end=0;for(let i=0;i<=st.stage;i++)end+=S[i].m;$('clock').className=e>end*60?'late':'';$('clock').title=e>end*60?w('lateT'):'';
  tip(left);
- $('play').textContent=run?'暫停':e?'繼續計時':'開始計時';
+ $('play').textContent=w(run?'pause':e?'cont':'play');
  const b=$('qb');if(b)b.style.width=Math.max(0,100-(Date.now()-qAt)/300)+'%';
 }
 function tip(left){
  const last=st.stage===S.length-1,lv=left<=0?1:left<=300?2:left<=CLOSE*60&&!last?3:9;if(lv===9)tipOff=9;
  const show=view==='host'&&lv<tipOff&&st.stage>0;$('tip').hidden=!show;if(!show)return;
- const t=lv===1?(last?'時間到了，請用結束祈禱收尾。':'時間到了，講完這題就進入分享祈禱。'):lv===2?(last?'剩 5 分鐘，準備結束祈禱。':'剩 5 分鐘，請進入分享祈禱。'):`剩 ${CLOSE} 分鐘，講完這題就進入分享祈禱。`;
+ const t=lv===1?w(last?'t0e':'t0'):lv===2?w(last?'t5e':'t5'):w('t12',{n:CLOSE});
  if($('tipt').textContent!==t)$('tipt').textContent=t;$('tipgo').hidden=last;$('tip').dataset.lv=lv}
 function start(){if(!run)run=Date.now()}
 function goto(i){st.doc=false;zoom=false;pick=-1;confirmNew=false;st.stage=i;st.open=true;st.cur=-1;if(i>0)start()}
@@ -1117,11 +1224,11 @@ function mus(){
  if(p&&view==='host'&&p.v==='host'&&p.g===now.g&&p.s===now.s&&p.d===now.d&&p.z===now.z){const rev=now.c>=0&&p.c===now.c&&!p.o&&now.o,t=ac.currentTime+.03;if(rev)band.reveal(t,sfx);if(now.l>p.l&&(rev||now.w===p.w+1))band.bingo(t+(rev?.75:0),sfx)}
  const n=scene(),key=n+(n==='think'?st.cur+'/'+qAt:'');
  if((cur&&cur.key)!==key){stopCur(n?.9:.5);if(n){const g=band.bus(vg);cur={n,key,g,i:0,t:ac.currentTime+.25,end:false};pump()}}
- if(view==='host'&&st.stage===S.length-1){const b=$('say').querySelector('[data-chant]');if(b)b.textContent=chantOn()?'停止聖歌':'♪ 播放聖歌 Ubi Caritas'}
+ if(view==='host'&&st.stage===S.length-1){const b=$('say').querySelector('[data-chant]');if(b)b.textContent=w(chantOn()?'chOff':'chOn')}
 }
 let sfx=null;
 function setMu(on){
- if(on&&!ac){const X=window.AudioContext||window.webkitAudioContext;if(!X){$('mu').textContent='此瀏覽器不支援音樂';return}
+ if(on&&!ac){const X=window.AudioContext||window.webkitAudioContext;if(!X){$('mu').textContent=w('noMu');return}
   ac=new X();const lim=ac.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;vg=ac.createGain();vg.connect(lim);lim.connect(ac.destination);band=Band(ac,vg);sfx=band.bus(vg)}
  muOn=on;if(on){vol();ac.resume()}else{chant=false;stopCur(.25);setTimeout(()=>{if(!muOn)ac.suspend()},400)}
  $('mu').setAttribute('aria-pressed',on);$('vol').hidden=!on;mus();if(view==='host'&&st.stage===S.length-1)panel()}
@@ -1212,12 +1319,13 @@ const SILLY=[[["小羊一直喊「67」，卻說不出是什麼意思。你也�
  ["投影機說它今天特別上相。你要稱讚它嗎？", "The projector says it looks great today. Compliment it?"],
  ["地上那支筆是誰的？沒有人承認。你也沒看到，對嗎？", "Whose pen is that on the floor? Nobody knows. You saw nothing, right?"],
  ["中間那格「愛」從頭亮到尾，一次都沒有請假。你要謝謝它嗎？", "The \"Love\" square stayed lit all game without a day off. Thank it?"]]];
-const SNAME=['年輕人的梗','35 到 50 歲的梗','小羊隨便問'];let step=0;
+let step=0,xbag=[];
 function sillyPick(i){let b=[[],[],[]];try{const o=JSON.parse(localStorage.getItem('shijie-silly'));if(Array.isArray(o)&&o.length===3&&o.every(Array.isArray))b=o}catch{}
  b[i]=b[i].filter(x=>SILLY[i][x]);if(!b[i].length){b[i]=SILLY[i].map((_,x)=>x);for(let x=b[i].length-1;x>0;x--){const y=Math.floor(Math.random()*(x+1));[b[i][x],b[i][y]]=[b[i][y],b[i][x]]}}
  const r=b[i].pop();try{localStorage.setItem('shijie-silly',JSON.stringify(b))}catch{}return SILLY[i][r]}
-function silly(){if(muOn)band.hop(ac.currentTime+.02,sfx,step);const q=sillyPick(step);$('ask0n').textContent='重新開始確認　'+(step+1)+' / 3　・　'+SNAME[step];$('ask0t').textContent=q[0];$('ask0e').textContent=q[1];$('rsYes').disabled=true;setTimeout(()=>{$('rsYes').disabled=false},600)}
-$('restart').addEventListener('click',()=>{step=0;$('rsAll').checked=false;silly();$('ask0').showModal()});
+function silly(){if(muOn)band.hop(ac.currentTime+.02,sfx,step);let q;if(SILLYX[M]){if(!xbag.length)xbag=shuf(SILLYX[M],Math.random);q=[xbag.pop(),'']}else{q=sillyPick(step);if(M==='en')q=[q[1],'']}
+ $('ask0n').textContent=w('rs')+'　'+(step+1)+' / 3'+(w('sn')?'　・　'+w('sn')[step]:'');$('ask0t').textContent=q[0];$('ask0e').textContent=q[1];$('ask0e').hidden=!q[1];$('rsYes').disabled=true;setTimeout(()=>{$('rsYes').disabled=false},600)}
+$('restart').addEventListener('click',()=>{step=0;xbag=[];$('rsAll').checked=false;silly();$('ask0').showModal()});
 $('rsNo').addEventListener('click',()=>$('ask0').close());
 $('rsYes').addEventListener('click',()=>{if(++step<3)silly();else restart($('rsAll').checked)});
 $('undo').addEventListener('click',()=>{if(!hist.length)return;const top=JSON.parse(hist[hist.length-1]);if(top.all){hist.pop();delete top.all;st=top;run=0;pick=-1;qAt=Date.now();draw();save();return}const ms=st.ms,nm=st.names,la=st.lang,l2=st.col;st=JSON.parse(hist.pop());st.ms=ms;st.names=nm;st.lang=la;st.col=l2;pick=-1;qAt=Date.now();draw();save()});
@@ -1239,7 +1347,7 @@ const cnt=()=>[1,2,3,4,5,6,7,8,9,10].map(k=>shown().filter(i=>Q[i].k===k).length
 const live=()=>({s:st.s,g:st.g,q:code(st.sel),n:cnt(),k:S[st.stage].k||0,p:st.cur>=0&&!st.open?1:0,w:st.wild.map(w=>w.join('-')),h:[...st.hearts],t:Date.now()});
 async function push(force){if(!db||view!=='host'||(!force&&wrote<0))return;const x=live(),key=JSON.stringify({...x,t:0});if(!force&&key===last)return;
  if(busy){again=true;return}busy=true;try{await db.doc('live/main').set(x);last=key;wrote=1}catch(e){wrote=-1}busy=false;syncBar();if(again){again=false;push()}}
-function syncBar(){const n=cnt();$('sync').innerHTML=`<span>第 ${st.g} 局　手機對照${st.sel.map(k=>`<span class="p${k}">${ORD.zh(k)} ${n[k-1]}</span>`).join('')}</span><span>${wrote>0?'已登入的手機自動同步':'手機手動對照'}</span>`}
+function syncBar(){const n=cnt();$('sync').innerHTML=`<span>${w('rd',{g:st.g})}${st.sel.map(k=>`<span class="p${k}">${st.sel.length>5&&!cz()?num(k):LP[M].o[k-1]} ${n[k-1]}</span>`).join('')}</span><span>${w(wrote>0?'s1':'s0')}</span>`}
 const int=(x,a,b)=>Math.min(b,Math.max(a,Math.floor(+x)||0));
 function onLive(d){if(!d)return;const my=mine.s;if(my==='0'||(my&&my!==d.s)||(!my&&Date.now()-d.t>108e5)){if(auto){auto=null;phone()}return}
  auto={g:int(d.g,1,20),sel:decode(String(d.q||'789').replace(/\D/g,'').slice(0,10)),n:[0,1,2,3,4,5,6,7,8,9].map(i=>int(d.n?.[i],0,8)),k:int(d.k,0,10),p:!!d.p,w:Array.isArray(d.w)?d.w.map(x=>String(x).split('-').map(Number)):[],h:Array.isArray(d.h)?d.h.map(x=>int(x,0,999)):[]};
@@ -1248,7 +1356,7 @@ async function connect(){try{db=await window.claude?.use?.('db')||null}catch(e){
  try{db.doc('live/main').onSnapshot(x=>{if(view==='mine'&&x.exists)onLive(x.data());else if(x.exists)held=x.data()},()=>{auto=null;phone()})}catch(e){}}
 let held=null;
 const mkey=()=>mine.g+'-'+mine.c+'-'+code(mine.sel),zero=()=>{mine.n=Array(10).fill(0);mine.k=mine.sel[0];mine.p=false};
-const ml=()=>LP[mine.lang]?mine.lang:'zh';
+const ml=()=>LP[mine.lang]?mine.lang:M;
 function ask(){const l=ml(),T=LP[l],u=U[l],sel=mine.sel,k=mine.k,n=mine.n[k-1],ids=order(mine.g,k,sel),el=$('ask');el.lang=l==='zh'?'zh-Hant':l;
  let h=`<div class="pos">${sel.map(x=>`<button class="p${x}" data-k="${x}" aria-pressed="${x===k}"${auto?' disabled style="opacity:1"':''}>${T.o[x-1]}<b>${mine.n[x-1]}</b></button>`).join('')}</div>`;
  const pend=mine.p&&n<ids.length,i=pend?ids[n]:n?ids[n-1]:-1;
@@ -1267,25 +1375,36 @@ $('wipe').addEventListener('click',()=>{mine.on[mkey()]=[];zero();phone();save()
 $('ask').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k,m=e.target.closest('[data-m]')?.dataset.m,i=mine.k-1;if(auto||!(k||m))return;
  if(k){mine.k=+k;mine.p=false}else if(m==='next')mine.p=true;else if(m==='ok'){mine.n[i]=Math.min(quota(mine.sel,mine.k),mine.n[i]+1);mine.p=false}else if(mine.p)mine.p=false;else mine.n[i]=Math.max(0,mine.n[i]-1);phone();save()});
 $('mp').addEventListener('click',e=>{const k=+(e.target.closest('[data-mp]')?.dataset.mp||0);if(!k||auto)return;const a=mine.sel.includes(k)?mine.sel.filter(x=>x!==k):[...mine.sel,k].sort((a,b)=>a-b);if(a.length){mine.sel=a;zero();phone();save()}});
-$('mg').innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('mc').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('ml').innerHTML=$('hl').innerHTML=opts(ALL,'zh');
+$('mg').innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('mc').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('ml').innerHTML=opts(ALL,'zh');
 $('mg').addEventListener('change',e=>{mine.g=+e.target.value;zero();phone();save()});
-$('ml').addEventListener('change',e=>{mine.lang=e.target.value;phone();save()});$('mc').addEventListener('change',e=>{mine.c=+e.target.value;phone();save()});
+$('ml').addEventListener('change',e=>{mine.lang=e.target.value;ui();phone();save()});$('mc').addEventListener('change',e=>{mine.c=+e.target.value;phone();save()});
 $('nums').innerHTML=Array.from({length:10},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('');
-$('nums').addEventListener('click',e=>{const n=e.target.closest('[data-n]')?.dataset.n;if(n){mine.c=+n;mine.lang=$('hl').value;mine.s='';go('mine')}});
+$('nums').addEventListener('click',e=>{const n=e.target.closest('[data-n]')?.dataset.n;if(n){mine.c=+n;mine.lang=M;mine.s='';go('mine')}});
 $('toHost').addEventListener('click',()=>go('host'));
-function show(){const h=view==='host';for(const v of['home','host','mine'])$(v).hidden=view!==v;for(const i of['clock','play','undo','zoom','restart','qrb','mu','l2'])(i==='l2'||i==='mu'?$(i).parentNode:$(i)).hidden=!h;$('mode').hidden=view==='home';mus()}
+function show(){const h=view==='host';for(const v of['home','host','mine'])$(v).hidden=view!==v;for(const i of['clock','play','undo','zoom','restart','qrb','mu','lm'])(i==='lm'||i==='mu'?$(i).parentNode:$(i)).hidden=!h;$('mode').hidden=view==='home';ui();mus()}
 function go(v){view=v;auto=null;show();if(v==='mine'){phone();if(held)onLive(held)}save();scrollTo(0,0)}
 $('mode').addEventListener('click',()=>go('home'));
 // 每張小卡的 QR：#card-號碼-局號-語言-場次-誡命（0 代表第十誡）
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-qr]'))return;$('qru').value=st.url;qrs();$('qrd').showModal();$('qrd').scrollTop=0;await push(true);qrs()});
-function qrs(){const u=st.url.split('#')[0];$('qrs0').textContent=wrote>0?'已登入 Claude 的手機會自動同步；沒登入的，每題按一下就能對照。':'掃碼後，每題公布答案時在手機按一下，就能和小卡對照。';
+function qrs(){const u=st.url.split('#')[0];$('qrs0').textContent=w(wrote>0?'qr1':'qr0');
  $('qrs').innerHTML=Array.from({length:st.n},(_,p)=>{let g='';try{const q=qrcode(0,'M');q.addData(`${u}#card-${p+1}-${st.g}-${lg(p)}-${wrote>0?st.s:'0'}-${code(st.sel)}`);q.make();g=q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch(e){}return`<figure>${g}${esc(name(p))}　${LP[lg(p)].n}</figure>`}).join('')}
 $('qru').addEventListener('input',e=>{const v=e.target.value.trim();if(/^https:\/\/\S+$/.test(v)){st.url=v;qrs();save()}});$('qrx').addEventListener('click',()=>$('qrd').close());
-function byHash(){const m=/^#card-(\d+)-(\d+)-([a-z]{2})-([a-z]{4}|0)(?:-(\d{1,10}))?$/.exec(location.hash);if(!m)return false;const key=m[0];if(mine.key!==key){mine.key=key;mine.c=int(m[1],1,10);mine.g=int(m[2],1,20);mine.lang=LP[m[3]]?m[3]:'zh';mine.s=m[4];mine.sel=decode(m[5]||'789');mine.on={};zero()}return true}
+function byHash(){const m=/^#card-(\d+)-(\d+)-([a-z]{2})-([a-z]{4}|0)(?:-(\d{1,10}))?$/.exec(location.hash);if(!m)return false;const key=m[0];if(mine.key!==key){mine.key=key;mine.c=int(m[1],1,10);mine.g=int(m[2],1,20);mine.lang=LP[m[3]]?m[3]:'zh';if(!chose)M=mine.lang;mine.s=m[4];mine.sel=decode(m[5]||'789');mine.on={};zero()}return true}
 addEventListener('hashchange',()=>{if(byHash())go('mine')});
-$('key').innerHTML=K.map(x=>`<div><h3>${x.t}</h3><ul>${Q.filter(q=>q.k===x.k).map(q=>`<li>${q.w}：${q.q}<span class="ref">（${q.ref}；聖人：${SN.zh[QS[q.id][0]]}，${QS[q.id][1]}）</span><br><span class="en" lang="en">${wd('en',q.id)}: ${LP.en.q[q.id][1]}</span></li>`).join('')}</ul></div>`).join('');
+const NZH=[$('nt').innerHTML,$('fine').innerHTML];let built='';
+function notes(){if(built===M)return;built=M;const N=NOTE[M];$('nt').innerHTML=N?N.slice(0,-1).map(([t,a])=>`<div><h3>${t}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join(''):NZH[0];$('fine').innerHTML=N?N[N.length-1]:NZH[1];
+ $('key').innerHTML=K.map(x=>`<div><h3>${lawOf(x.k)}</h3><ul>${Q.filter(q=>q.k===x.k).map(q=>`<li>${wd(M,q.id)}${cz()?'：':': '}${LP[M].q[q.id][1]}<span class="ref"> (${cz()?q.ref:xref(M,q.ref)}${cz()?'；':'; '}${SN[M][QS[q.id][0]]}, ${QS[q.id][cz()?1:2]})</span>${cz()?`<br><span class="en" lang="en">${wd('en',q.id)}: ${LP.en.q[q.id][1]}</span>`:''}</li>`).join('')}</ul></div>`).join('')}
+function ui(){const l=view==='mine'?ml():M,V=W[l],T=(i,k)=>{$(i).textContent=V[k]};
+ document.documentElement.lang=l==='zh'?'zh-Hant':l;document.title=V.T;document.body.classList.toggle('long',view==='host'&&!cz());
+ T('h1','T');T('ht','T');$('steps').setAttribute('aria-label',V.T);T('hlt','pickL');T('hp','pl');T('hpp','plP');T('hd','ld');T('hdp','ldP');T('toHost','ldB');T('mct','card');T('mlt','lang');T('mrt','rl');T('mgt','rn');T('wipe','wipe');T('mode','home');T('by','by');
+ T('lmt','lang');T('l2t','sec');T('qrb','qr');T('restart','restart');T('undo','undo');T('mu','mu');$('vol').setAttribute('aria-label',V.vol);T('tipgo','toEnd');T('tipx','ok');T('rsYes','yes');T('rsNo','no');T('rsAt','rsA');T('qrt','qrT');T('qrl','qru');T('qrx','close');T('nts','nt');T('keyt','key');
+ $('lm').innerHTML=opts(ALL,M);$('langs').innerHTML=ALL.map(x=>`<button data-l="${x}" lang="${x==='zh'?'zh-Hant':x}" aria-pressed="${x===M}">${LP[x].n}</button>`).join('');if(view==='host')notes()}
+// 換主要語言：還在開場時，沒指定語言的小卡跟著換；開始後，小卡維持原本的語言
+function setMain(l){if(!W[l]||l===M)return;if(st.stage>0)st.lang=st.lang.map(x=>x||M);M=l;chose=true;if(st.col===l)st.col='auto';try{localStorage.setItem('shijie-ui',l)}catch{}ui();draw();save()}
+$('lm').addEventListener('change',e=>setMain(e.target.value));
+$('langs').addEventListener('click',e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(l){setMain(l);$('langs').querySelector(`[data-l="${l}"]`).focus()}});
 function boot(d){let s=d;if(!s||s.v!==7)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(s&&s.v===7){st={...st,...s.st};mine={...mine,...s.mine};view=s.view||view}
+ if(s&&s.v===7){if(s.st&&!s.st.lv){s.st.lv=1;s.st.lang=(s.st.lang||[]).map(x=>x==='zh'?'':x)}st={...st,...s.st};mine={...mine,...s.mine};view=s.view||view}
  qAt=Date.now();if(byHash())view='mine';draw();phone();show();connect();setInterval(()=>{tick();if(run&&Math.floor(elapsed()/1000)%10===0)save()},1000)}
 const hot=window.claude?.hot;hot?.snapshot?.(pack);hot?.ready?hot.ready(boot):boot(hot?.data);
 }
